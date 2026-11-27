@@ -61,7 +61,7 @@ dwrg-cli-manager/
 ├── tests/                          # 测试
 │   ├── conftest.py                 # 隔离 HOME / 密钥 / 配置的公共 fixture
 │   ├── README.md                   # 如何跑测试
-│   ├── unit/                       # 单元测试（14 个测试文件，逐一对应源码模块）
+│   ├── unit/                       # 单元测试（20 个测试文件，逐一对应源码模块）
 │   ├── integration/                # 端到端 CLI 流程
 │   └── performance/                # 导入耗时与规模测试（标 slow）
 ├── docs/                           # MkDocs Material 文档（12 篇）

@@ -42,7 +42,6 @@
 - 新增 `dwrg self-update`（`--check` 仅检查）：后台查询 PyPI，离线静默失败。
 - `launch` 新增 `--dry-run`：只打印将执行的命令行、环境变量与工作目录。
 - `launch` / `launch start` 新增 `--graphics/-g <sd|hd|uhd>`，以 `-graphics=<档位>` 透传（对标 ww 3.7 的 `-krqlv` 档位机制）。
-- `launch` 新增 `--graphics <hd|sd|uhd>` 画质档位参数。
 - `diagnose` 新增检查项：游戏目录可写性、磁盘空间、密钥文件权限（0600）、
   渠道服配置完整性、资源源可达性（HEAD 探测，失败仅告警）。
 - `status` 补充游戏进程探测（PID / 进程名 / 运行时长）。
@@ -59,6 +58,29 @@
   `..` 超出顶层包会抛 `ImportError`）。
 - `ChannelSwitcher` 的 `_downloader` 属性与方法重名冲突（导致 mypy 报
   `method-assign`）重命名为 `_downloader_ref`。
+- `dwrg gacha` 不带子命令时因命令组设置了 `no_args_is_help=True`，只会打印
+  帮助并以退出码 2 结束，与文档描述的「等同 `gacha scan`」不符；现改为正常
+  执行扫描。
+- `HttpIndexTransport` 生成的清单把资源源的**完整文件直链**当作下载基址，
+  `Patcher` 再拼接文件名后会得到 `.../setup.exe/setup.exe`，导致真实资源源
+  下载必然 404；现改为优先使用所在目录 `base_url`。
+- `resource update --server <名称>` 之前仍会探测并下载全部启用的资源源
+  （默认会同时拉取两个约 3.8 GiB 的安装器）；现按名称只处理选中的资源源。
+- `launch` 之前不读取 `app.game_path`，导致 `checkout` / `download --path`
+  记录的游戏目录对启动无效；现优先复用该目录并解析其中的 `IdentityV.exe`。
+
+### 文档
+
+- `docs/resources.md` 更正资源源说明：删除已废弃的 `official` / `backup`
+  编造域名，改为配置驱动的 `oversea_neox2` / `oversea_legacy`，并补充
+  `--source` 三种清单来源模式与 `resource index` 的定位。
+- `docs/cli-reference.md` 为 `resource check` / `update` 补齐 `--dir` 与
+  `--source` 选项；`docs/troubleshooting.md` 同步资源源名称。
+- `README.md` 新增「能力边界」：说明资源源与渠道服的区别、默认资源源是整包
+  安装器、国服无公开直链、渠道服下载需自备源，以及账号登录不做协议模拟。
+- 测试覆盖率由 86% 提升至 96%（补充 Windows 注册表探测、CLI 扩展分支、
+  兼容层、checkout / 插件 / 启动器 / 资源管理器的失败路径），全量 718 个
+  测试通过。
 
 ### 变更
 

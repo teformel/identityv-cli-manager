@@ -25,16 +25,38 @@
 
 三个目录在 `ResourceManager` 初始化时自动创建。
 
-### 资源服务器
+### 资源源
 
-`ResourceManager` 内置两个资源服务器（与渠道服配置是**两套独立概念**）：
+`ResourceManager` 不内置任何写死的资源域名，资源源全部来自配置
+`app.resource_sources`（默认预置两条**已实测可用**的国际服直链）：
 
-| 名称 | 地址 |
+| 默认名称 | 地址 | 说明 |
+|----------|------|------|
+| `oversea_neox2` | `https://h55na.gdl.easebar.com/identityv_setup_neox2_oversea_release_240912.exe` | ETag 即整文件 MD5，支持 Range |
+| `oversea_legacy` | `https://h55na.gdl.easebar.com/identityv_setup_release_oversea.exe` | ETag 带 `-N` 后缀，只能校验大小 |
+
+> **注意**：这两条是**整包安装器**（3.68 / 3.81 GiB 的 `setup.exe`），
+> `resource update` 下载的是安装器本身，不会把游戏目录变成可启动状态；
+> 安装完成后才能用 `launch` 启动。逐文件的真实客户端清单需要从官方启动器
+> 抓包获取，不在默认能力内。
+
+国服 PC 端公开直链已关闭（403），因此默认不预置国服源；需要管理国服时，
+用 `--dir` 指向本地已安装目录走本地索引模式，或在配置中自行添加资源源。
+`--server` 选项用于选择资源源名称，传入时只探测并下载该源；省略时使用
+`resource_source` 指定的源，未指定则取第一个可用源。
+
+### 清单来源模式
+
+`resource check` / `verify` / `update` 均支持 `--source`：
+
+| 模式 | 行为 |
 |------|------|
-| `official` | `https://resources.identityv.com`（`base_url` 为 `.../v1`） |
-| `backup` | `https://backup.resources.identityv.com`（`base_url` 为 `.../v1`） |
+| `auto`（默认） | 本地清单存在且未过期（24 小时）时直接用本地清单，否则走 HTTP 索引 |
+| `local` | 扫描 `game_dir` 生成清单（与自身比对，主要用于生成 / 刷新索引） |
+| `http` | 对配置的资源源发 `HEAD`，用 `Content-Length` / `ETag` / `Last-Modified` 构造单文件清单 |
 
-`--server` 选项用于选择资源服务器名称；省略时使用第一个（`official`）。清单从 `<base_url>/manifest.json` 拉取。
+`resource index <DIR>` 可把任意本地目录扫描成清单（`path` / `size` / `md5`），
+默认写入 `<DIR>/manifest.json`，供上述三种模式复用。
 
 ## 三、清单结构
 
@@ -227,8 +249,10 @@ flowchart LR
 | 场景 | 表现 |
 |------|------|
 | 无法获取清单 | `check` 返回全 0；`update` 返回 `success=False`，`error` 指明原因 |
-| 服务器名称不存在 | `_select_server` 记录错误并返回 `None`，进而降级 |
+| 资源源名称不存在 | `_select_server` 记录错误并返回 `None`，进而降级 |
 | 传输层异常 | 统一降级为 `None` |
 | 单文件下载失败 | 计入 `failed_files`，清单不落盘 |
 
-> 鉴于 `resources.identityv.com` 等地址在离线环境不可达，资源类命令在离线时通常表现为「检查结果全 0 / 更新失败」，属预期行为。
+> 默认资源源是国际服 CDN 直链；在离线或网络受限环境下，资源类命令通常表现为
+> 「检查结果全 0 / 更新失败」，属预期行为。需要完全离线管理时，先用
+> `dwrg resource index <DIR>` 生成清单，再以 `--source local` 运行。

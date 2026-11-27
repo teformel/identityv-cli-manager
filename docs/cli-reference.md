@@ -887,7 +887,9 @@ dwrg resource check [OPTIONS]
 
 | 选项 | 短写 | 类型 | 默认 | 说明 |
 |------|------|------|------|------|
-| `--server` | `-s` | `TEXT` | `None` | 资源服务器名称；省略时使用主用服务器 |
+| `--server` | `-s` | `TEXT` | `None` | 资源源名称（默认 `oversea_neox2` 等配置项） |
+| `--dir` | `-d` | `TEXT` | `None` | 游戏目录；缺省取 `app.game_path` 或 `data_dir/game` |
+| `--source` | — | `TEXT` | `auto` | 清单来源：`auto` / `local` / `http` |
 | `--config` | — | `TEXT` | `None` | 自定义配置文件路径 |
 
 **示例**
@@ -920,8 +922,10 @@ dwrg resource update [OPTIONS]
 
 | 选项 | 短写 | 类型 | 默认 | 说明 |
 |------|------|------|------|------|
-| `--server` | `-s` | `TEXT` | `None` | 资源服务器名称 |
+| `--server` | `-s` | `TEXT` | `None` | 资源源名称 |
 | `--force` | `-f` | 布尔 | `False` | 忽略「版本未变」短路，按磁盘现状做修复式更新 |
+| `--dir` | `-d` | `TEXT` | `None` | 游戏目录；缺省取 `app.game_path` 或 `data_dir/game` |
+| `--source` | — | `TEXT` | `auto` | 清单来源：`auto` / `local` / `http` |
 | `--config` | — | `TEXT` | `None` | 自定义配置文件路径 |
 
 **示例**
