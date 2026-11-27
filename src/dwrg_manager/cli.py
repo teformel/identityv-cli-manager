@@ -83,7 +83,7 @@ plugin_app = typer.Typer(
     help=t("cli.group.plugin", default="插件管理"), no_args_is_help=True
 )
 gacha_app = typer.Typer(
-    help=t("cli.group.gacha", default="抽卡记录"), no_args_is_help=True
+    help=t("cli.group.gacha", default="抽卡记录"), no_args_is_help=False
 )
 
 app.add_typer(account_app, name="account")

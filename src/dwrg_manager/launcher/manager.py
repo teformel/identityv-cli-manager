@@ -583,6 +583,13 @@ class LauncherManager:
             path = Path(explicit).expanduser()
             return path
 
+        # checkout / download --path 会把结果写入 app.game_path（目录），
+        # 启动时应复用，避免「命令行指定了游戏目录，launch 却找不到」。
+        configured = self.config_manager.get_app_config().game_path.strip()
+        if configured:
+            path = Path(configured).expanduser()
+            return path if path.suffix else path / "IdentityV.exe"
+
         for candidate in default_game_candidates():
             if candidate.exists():
                 return candidate

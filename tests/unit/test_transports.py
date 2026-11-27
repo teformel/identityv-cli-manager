@@ -349,6 +349,48 @@ class TestHttpIndexTransport:
         assert manifest is not None
         assert manifest.download_url == "local"
 
+    async def test_download_base_ignores_full_file_endpoint(self) -> None:
+        """``endpoint`` 是完整文件直链时，下载基址应取目录 ``base_url``。"""
+        transport, _session = make_http_transport(
+            [make_source()],
+            _FakeHeadResponse(headers={"Content-Length": "1"}),
+        )
+        server = ResourceServer(
+            name="srv",
+            endpoint="https://dl.example/root/setup.exe",
+            base_url="https://dl.example/root",
+            current_version="",
+            latest_version="",
+        )
+
+        manifest = await transport.fetch_manifest(server)
+
+        assert manifest is not None
+        assert manifest.download_url == "https://dl.example/root"
+
+    async def test_selected_server_probes_only_matching_source(self) -> None:
+        """按名称选中资源源时，不应探测其它源。"""
+        transport, session = make_http_transport(
+            [
+                make_source(name="alpha", url="https://dl.example/a.exe"),
+                make_source(name="beta", url="https://dl.example/b.exe"),
+            ],
+            _FakeHeadResponse(headers={"Content-Length": "1"}),
+        )
+        server = ResourceServer(
+            name="beta",
+            endpoint="https://dl.example/b.exe",
+            base_url="https://dl.example",
+            current_version="",
+            latest_version="",
+        )
+
+        manifest = await transport.fetch_manifest(server)
+
+        assert manifest is not None
+        assert session.requested == ["https://dl.example/b.exe"]
+        assert [file_info.name for file_info in manifest.files] == ["b.exe"]
+
 
 # --------------------------------------------------------------------------- #
 # LocalIndexTransport

@@ -155,10 +155,14 @@ class HttpIndexTransport:
         return list(self._sources)
 
     async def fetch_manifest(self, server: ResourceServer) -> ResourceManifest | None:
-        """对所有启用的资源源做 ``HEAD`` 探测并构造清单。
+        """对目标资源源做 ``HEAD`` 探测并构造清单。
+
+        ``ResourceManager`` 会把每个配置的资源源映射成一个同名
+        :class:`ResourceServer`，因此按名称匹配时只探测被选中的那一个源；
+        名称不匹配（例如本地索引场景）时才回落到「探测全部启用源」。
 
         Args:
-            server: 目标资源服务器；实现只用其名称作日志标识，真实地址来自
+            server: 目标资源服务器；名称用于筛选资源源，真实地址来自
                 配置的 ``resource_sources``。
 
         Returns:
@@ -169,9 +173,14 @@ class HttpIndexTransport:
             logger.warning("没有可用的资源源（resource_sources 为空）")
             return None
 
+        selected = [source for source in self._sources if source.name == server.name]
+        sources = selected or self._sources
+        if selected:
+            logger.info("仅探测选中的资源源: %s", server.name)
+
         files: list[ResourceFile] = []
         versions: list[str] = []
-        for source in self._sources:
+        for source in sources:
             file_info = await self._probe(source, server_name=server.name)
             if file_info is None:
                 continue
@@ -179,7 +188,7 @@ class HttpIndexTransport:
             versions.append(file_info.version)
 
         if not files:
-            logger.error("所有资源源均不可用: %s", [s.name for s in self._sources])
+            logger.error("所有资源源均不可用: %s", [s.name for s in sources])
             return None
 
         manifest = ResourceManifest(
@@ -342,7 +351,11 @@ class HttpIndexTransport:
         Returns:
             下载基础 URL；各类字段都为空时回落到 ``"local"``（本地索引场景）。
         """
+        # ``endpoint`` 在资源源场景下是**完整文件直链**，不能作为拼接基址
+        # （否则会得到 ``.../setup.exe/setup.exe``）；应优先使用其所在目录
+        # ``base_url``。
         for candidate in (
+            getattr(server, "base_url", ""),
             getattr(server, "download_url", ""),
             getattr(server, "endpoint", ""),
         ):

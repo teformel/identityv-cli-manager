@@ -166,6 +166,16 @@ class TestGamePathResolution:
 
         assert launcher._get_game_path(None) == env_exe
 
+    def test_get_game_path_uses_configured_game_dir(
+        self, launcher: LauncherManager, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """checkout/download 写入的 ``app.game_path`` 目录应参与启动解析。"""
+        monkeypatch.delenv(launcher_manager_module.ENV_GAME_PATH, raising=False)
+        game_dir = tmp_path / "custom_game"
+        launcher.config_manager.get_app_config().game_path = str(game_dir)
+
+        assert launcher._get_game_path(None) == game_dir / "IdentityV.exe"
+
     def test_get_game_path_returns_none_when_no_candidate(
         self, launcher: LauncherManager, monkeypatch: pytest.MonkeyPatch
     ) -> None:

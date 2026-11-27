@@ -74,6 +74,13 @@ jobs:
       - name: 运行测试 (pytest)
         run: pytest
 
+      # 覆盖率门槛与 memory/testing-standards.md 的「≥90%」保持一致。
+      # 仅在 Linux 上强制执行：Windows 作业会跳过部分 POSIX 权限位用例，
+      # 覆盖率口径与 Linux 不完全一致，因此只做测试、不做门槛判定。
+      - name: 覆盖率门槛 (≥90%)
+        if: runner.os == 'Linux'
+        run: python -m coverage report --fail-under=90
+
       - name: 上传覆盖率报告
         # 即使前面的步骤失败也尝试上传，便于排查
         if: always()
