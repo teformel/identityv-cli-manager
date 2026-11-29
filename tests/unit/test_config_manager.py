@@ -1,7 +1,7 @@
 """
 配置管理器单元测试
 
-覆盖 :class:`dwrg_manager.config.manager.ConfigManager` 的读写、原子写入、
+覆盖 :class:`identityv_cli_manager.config.manager.ConfigManager` 的读写、原子写入、
 设置项增删、渠道服/账号 CRUD 以及导入导出。
 """
 
@@ -11,9 +11,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from dwrg_manager.config.manager import SETTABLE_KEYS, ConfigManager
-from dwrg_manager.config.models import AppConfig, Config
-from dwrg_manager.exceptions import ConfigError
+from identityv_cli_manager.config.manager import SETTABLE_KEYS, ConfigManager
+from identityv_cli_manager.config.models import AppConfig, Config
+from identityv_cli_manager.exceptions import ConfigError
 
 
 @pytest.fixture

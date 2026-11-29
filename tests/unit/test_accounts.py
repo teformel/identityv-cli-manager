@@ -1,17 +1,17 @@
 """
 账号管理单元测试
 
-覆盖 :mod:`dwrg_manager.accounts.models` 的 ``Account`` / ``LoginResult`` 以及
-:class:`dwrg_manager.accounts.manager.AccountManager` 的 CRUD、切换与登录。
+覆盖 :mod:`identityv_cli_manager.accounts.models` 的 ``Account`` / ``LoginResult`` 以及
+:class:`identityv_cli_manager.accounts.manager.AccountManager` 的 CRUD、切换与登录。
 """
 
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
-from dwrg_manager.accounts import AccountManager, LoginResult
-from dwrg_manager.accounts.models import Account
-from dwrg_manager.config import ConfigManager
-from dwrg_manager.exceptions import AccountError, ValidationError
+from identityv_cli_manager.accounts import AccountManager, LoginResult
+from identityv_cli_manager.accounts.models import Account
+from identityv_cli_manager.config import ConfigManager
+from identityv_cli_manager.exceptions import AccountError, ValidationError
 
 VALID_ID = "acc-00000001"
 

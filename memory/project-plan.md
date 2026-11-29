@@ -1,5 +1,5 @@
 ---
-name: project-plan-dwrg-cli-manager
+name: project-plan-identityv-cli-manager
 description: 第五人格命令行管理器项目计划，多渠道服和多账号管理工具
 metadata:
   node_type: memory
@@ -12,7 +12,7 @@ metadata:
 # 第五人格命令行管理器项目计划
 
 ## 项目概述
-开发一款类似 wutheringwaves-cli-manager 的第五人格游戏命令行管理器，专门用于管理第五人格多渠道服和多账号。项目将一次性完整实现所有功能，提供类似 `ww` 命令的 `dwrg` CLI工具，支持版本检查、账号管理、渠道服切换、资源管理和游戏启动等完整功能。
+开发一款类似 wutheringwaves-cli-manager 的第五人格游戏命令行管理器，专门用于管理第五人格多渠道服和多账号。项目将一次性完整实现所有功能，提供类似 `ww` 命令的 `identityv` CLI工具，支持版本检查、账号管理、渠道服切换、资源管理和游戏启动等完整功能。
 
 ## 核心功能需求
 
@@ -58,9 +58,9 @@ metadata:
 ## 项目结构设计
 
 ```
-dwrg-cli-manager/
+identityv-cli-manager/
 ├── src/
-│   └── dwrg_manager/
+│   └── identityv_cli_manager/
 │       ├── __init__.py
 │       ├── main.py              # CLI入口点
 │       ├── config/               # 配置管理
@@ -108,7 +108,7 @@ dwrg-cli-manager/
 - 开发环境配置
 
 ### 阶段2：核心框架搭建（2-3天）
-- CLI命令框架实现（dwrg命令）
+- CLI命令框架实现（identityv命令）
 - 配置管理系统
 - 日志系统
 - 错误处理机制
@@ -146,7 +146,7 @@ dwrg-cli-manager/
 ## 关键技术实现点
 
 ### 1. CLI命令系统
-- **主命令**: `dwrg` - 类似 `ww` 的简洁命令行工具
+- **主命令**: `identityv` - 类似 `ww` 的简洁命令行工具
 - **子命令**: 完整的子命令系统，支持账号、服务器、资源、启动等管理
 - **参数解析**: 使用 Typer 实现强大的参数解析和验证
 - **自动补全**: 支持 shell 自动补全功能
@@ -182,98 +182,98 @@ dwrg-cli-manager/
 
 ## CLI命令设计
 
-参考 wutheringwaves-cli-manager 的 `ww` 命令，我们将实现 `dwrg` 命令行工具：
+参考 wutheringwaves-cli-manager 的 `ww` 命令，我们将实现 `identityv` 命令行工具：
 
 ### 基础命令
 ```bash
 # 显示版本信息
-dwrg --version
-dwrg -v
+identityv --version
+identityv -v
 
 # 显示帮助信息
-dwrg --help
-dwrg -h
+identityv --help
+identityv -h
 
 # 显示详细帮助
-dwrg help <command>
+identityv help <command>
 ```
 
 ### 账号管理命令
 ```bash
 # 添加账号
-dwrg account add --username <用户名> --server <渠道服> --password <密码>
+identityv account add --username <用户名> --server <渠道服> --password <密码>
 
 # 列出所有账号
-dwrg account list [--server <渠道服>]
+identityv account list [--server <渠道服>]
 
 # 切换当前账号
-dwrg account switch <账号ID>
+identityv account switch <账号ID>
 
 # 删除账号
-dwrg account remove <账号ID>
+identityv account remove <账号ID>
 
 # 账号状态
-dwrg account status <账号ID>
+identityv account status <账号ID>
 ```
 
 ### 渠道服管理命令
 ```bash
 # 列出所有渠道服
-dwrg server list
+identityv server list
 
 # 检测当前渠道服
-dwrg server detect
+identityv server detect
 
 # 切换渠道服
-dwrg server switch <渠道服名称>
+identityv server switch <渠道服名称>
 
 # 渠道服信息
-dwrg server info <渠道服名称>
+identityv server info <渠道服名称>
 ```
 
 ### 资源管理命令
 ```bash
 # 检查游戏文件完整性
-dwrg resource check
+identityv resource check
 
 # 下载/更新游戏文件
-dwrg resource update [--server <渠道服>]
+identityv resource update [--server <渠道服>]
 
 # 清理缓存
-dwrg resource clean
+identityv resource clean
 
 # 显示缓存信息
-dwrg resource info
+identityv resource info
 ```
 
 ### 启动管理命令
 ```bash
 # 启动游戏
-dwrg launch [--account <账号ID>] [--server <渠道服>]
+identityv launch [--account <账号ID>] [--server <渠道服>]
 
 # 启动诊断
-dwrg diagnose
+identityv diagnose
 
 # 配置启动参数
-dwrg config launch [--param <参数>] [--value <值>]
+identityv config launch [--param <参数>] [--value <值>]
 ```
 
 ### 配置管理命令
 ```bash
 # 显示配置
-dwrg config show
+identityv config show
 
 # 设置配置
-dwrg config set <key> <value>
+identityv config set <key> <value>
 
 # 重置配置
-dwrg config reset
+identityv config reset
 
 # 导出配置
-dwrg config export <文件路径>
+identityv config export <文件路径>
 
 # 导入配置
-dwrg config import <文件路径>
+identityv config import <文件路径>
 ```
 
 ## 发布计划
@@ -286,12 +286,12 @@ dwrg config import <文件路径>
 - 完整的文档和测试
 
 ### 即时更新策略
-- 使用 `dwrg self-update` 命令进行自动更新
+- 使用 `identityv self-update` 命令进行自动更新
 - 增量更新机制确保快速部署
 - 版本兼容性保证
 
 ## 维护和更新
-- **自动更新**: `dwrg self-update` 命令实现一键更新
+- **自动更新**: `identityv self-update` 命令实现一键更新
 - **版本兼容性**: 自动检测和适配游戏版本更新
 - **性能优化**: 持续的性能监控和优化
 - **用户反馈**: 内置反馈收集机制

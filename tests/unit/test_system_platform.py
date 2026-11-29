@@ -15,8 +15,8 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
-from dwrg_manager.utils import system as system_module
-from dwrg_manager.utils.system import SystemManager
+from identityv_cli_manager.utils import system as system_module
+from identityv_cli_manager.utils.system import SystemManager
 
 
 class _KeyContext:
@@ -242,7 +242,8 @@ class TestWindowsBranches:
             locations = manager._default_install_locations()
             assert locations
             assert any(
-                str(path).endswith(".dwrg/game") or ".dwrg" in str(path)
+                str(path).endswith(".identityv_cli_manager/game")
+                or ".identityv_cli_manager" in str(path)
                 for path in locations
             )
 

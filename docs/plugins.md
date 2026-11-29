@@ -1,17 +1,17 @@
 # 插件系统
 
-插件系统允许在不修改主程序的前提下扩展功能。实现位于 `dwrg_manager.plugins`。
+插件系统允许在不修改主程序的前提下扩展功能。实现位于 `identityv_cli_manager.plugins`。
 
 ## 一、插件目录结构
 
-默认插件根目录为 `~/.dwrg/plugins`，可通过 `dwrg plugin ... --plugin-dir <路径>` 或 `PluginManager(plugin_dir=...)` 覆盖。
+默认插件根目录为 `~/.identityv_cli_manager/plugins`，可通过 `identityv plugin ... --plugin-dir <路径>` 或 `PluginManager(plugin_dir=...)` 覆盖。
 
 扫描支持两种布局：
 
 ### 1. 目录布局（推荐）
 
 ```text
-~/.dwrg/plugins/
+~/.identityv_cli_manager/plugins/
 ├── plugins.json            # 启用状态（由管理器维护）
 └── my_plugin/
     └── plugin.py           # 入口文件，固定名 plugin.py
@@ -20,7 +20,7 @@
 ### 2. 单文件布局
 
 ```text
-~/.dwrg/plugins/
+~/.identityv_cli_manager/plugins/
 └── my_plugin.py            # 文件名（去扩展名）即插件名
 ```
 
@@ -44,7 +44,7 @@
 
 ## 二、插件基类 `Plugin`
 
-基类定义于 `plugins/base.py`，对外从 `dwrg_manager.plugins` 导出为 `Plugin`。
+基类定义于 `plugins/base.py`，对外从 `identityv_cli_manager.plugins` 导出为 `Plugin`。
 
 ### 1. 类属性
 
@@ -115,13 +115,13 @@ discovered → loaded → enabled ⇄ disabled
 ### 1. 目录布局插件
 
 ```text
-~/.dwrg/plugins/greeter/plugin.py
+~/.identityv_cli_manager/plugins/greeter/plugin.py
 ```
 
 ```python
 """示例插件：启用时打印一条问候。"""
 
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class GreeterPlugin(Plugin):
@@ -147,18 +147,18 @@ class GreeterPlugin(Plugin):
 
 要点：
 
-- 插件模块内可直接 `from dwrg_manager.plugins import Plugin`；
+- 插件模块内可直接 `from identityv_cli_manager.plugins import Plugin`；
 - 一个入口文件中**首个在本模块定义**的 `Plugin` 子类会被采用（按类名字母序查找）；
 - 插件在管理器中的名称来自**文件 / 目录名**；类属性 `name` 建议与之一致，但元数据名称始终以文件 / 目录名为准（加载时只用实例补全 `version` / `description` / `author`）。
 
 ### 2. 单文件插件
 
 ```text
-~/.dwrg/plugins/simple.py
+~/.identityv_cli_manager/plugins/simple.py
 ```
 
 ```python
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class SimplePlugin(Plugin):
@@ -172,7 +172,7 @@ class SimplePlugin(Plugin):
 ### 3. 加载机制说明
 
 - 使用 `importlib.util.spec_from_file_location` 从文件动态加载；
-- 模块以 `dwrg_manager_plugin_<name>` 注册到 `sys.modules`；
+- 模块以 `identityv_cli_manager_plugin_<name>` 注册到 `sys.modules`；
 - 若入口文件内找不到 `Plugin` 子类，抛出 `插件错误: 插件 <path> 中未找到 Plugin 子类`；
 - 单个插件加载失败不会影响其它插件。
 
@@ -181,13 +181,13 @@ class SimplePlugin(Plugin):
 ### 1. 命令行
 
 ```bash
-dwrg plugin list                       # 列出（表格 / --format json）
-dwrg plugin info my-plugin             # 详情（JSON）
-dwrg plugin enable my-plugin
-dwrg plugin disable my-plugin
+identityv plugin list                       # 列出（表格 / --format json）
+identityv plugin info my-plugin             # 详情（JSON）
+identityv plugin enable my-plugin
+identityv plugin disable my-plugin
 
 # 指定自定义插件目录
-dwrg plugin list --plugin-dir ./my-plugins
+identityv plugin list --plugin-dir ./my-plugins
 ```
 
 ### 2. 编程接口

@@ -1,7 +1,7 @@
-# dwrg-manager 测试套件
+# identityv-manager 测试套件
 
 本目录是「第五人格多渠道服/多账号命令行管理器」的 pytest 测试套件。所有
-测试都做了进程级隔离，**不会读写真实的 `~/.config/dwrg` 与 `~/.dwrg`**。
+测试都做了进程级隔离，**不会读写真实的 `~/.config/identityv` 与 `~/.identityv_cli_manager`**。
 
 ## 目录结构
 
@@ -69,7 +69,7 @@ PYTHONPATH=src python -m pytest tests -q --no-cov
 
 - `tests/conftest.py` 的 `isolated_environment`（`autouse`）会把 `HOME`、
   `USERPROFILE`、`XDG_CONFIG_HOME` 重定向到 `tmp_path`，并把密钥文件通过
-  `DWRG_KEY_FILE` 指向临时目录，同时清空 `DWRG_ENCRYPTION_KEY`；
+  `IDV_KEY_FILE` 指向临时目录，同时清空 `IDV_ENCRYPTION_KEY`；
 - 公共 fixture：`config_path` / `config_manager` / `account_manager` /
   `server_manager` / `cli_runner`；
 - 所有网络访问（`ping_server`、`check_server_status`、`fetch_json`）与

@@ -1,5 +1,5 @@
 ---
-name: cli-command-design-dwrg
+name: cli-command-design-identityv
 description: 第五人格命令行管理器的CLI命令设计优化
 metadata:
   node_type: memory
@@ -27,108 +27,108 @@ metadata:
 ### 基础命令
 ```bash
 # 显示版本信息
-dwrg --version
-dwrg -v
+identityv --version
+identityv -v
 
 # 显示帮助信息
-dwrg --help
-dwrg -h
+identityv --help
+identityv -h
 
 # 显示详细帮助
-dwrg help <command>
+identityv help <command>
 ```
 
 ### 账号管理命令
 ```bash
 # 添加账号
-dwrg account add --username <用户名> --password <密码> [--server <渠道服>]
+identityv account add --username <用户名> --password <密码> [--server <渠道服>]
 
 # 列出所有账号
-dwrg account list
+identityv account list
 
 # 列出特定服务器的账号
-dwrg account list --server official
+identityv account list --server official
 
 # 切换当前账号
-dwrg account switch <账号ID>
+identityv account switch <账号ID>
 
 # 删除账号
-dwrg account remove <账号ID>
+identityv account remove <账号ID>
 
 # 账号状态
-dwrg account status <账号ID>
+identityv account status <账号ID>
 
 # 账号登录
-dwrg account login <账号ID>
+identityv account login <账号ID>
 ```
 
 ### 渠道服管理命令 ⭐ 优化
 ```bash
 # 列出所有渠道服
-dwrg server list
+identityv server list
 
 # 检测当前渠道服
-dwrg server detect
+identityv server detect
 
 # 切换渠道服
-dwrg server switch official
+identityv server switch official
 
 # 切换到B服
-dwrg server switch bserver
+identityv server switch bserver
 
 # 强制切换（跳过确认）
-dwrg server switch bserver --force
+identityv server switch bserver --force
 
 # 查看渠道服信息
-dwrg server info official
+identityv server info official
 
 # 查看B服信息
-dwrg server info bserver
+identityv server info bserver
 ```
 
 ### 资源管理命令
 ```bash
 # 检查游戏文件完整性
-dwrg resource check
+identityv resource check
 
 # 下载/更新游戏文件
-dwrg resource update [--server <渠道服>]
+identityv resource update [--server <渠道服>]
 
 # 清理缓存
-dwrg resource clean
+identityv resource clean
 
 # 显示缓存信息
-dwrg resource info
+identityv resource info
 ```
 
 ### 启动管理命令
 ```bash
 # 启动游戏
-dwrg launch [--account <账号ID>] [--server <渠道服>]
+identityv launch [--account <账号ID>] [--server <渠道服>]
 
 # 启动诊断
-dwrg diagnose
+identityv diagnose
 
 # 配置启动参数
-dwrg config set launch.param <value>
+identityv config set launch.param <value>
 ```
 
 ### 配置管理命令
 ```bash
 # 显示配置
-dwrg config show
+identityv config show
 
 # 设置配置
-dwrg config set <key> <value>
+identityv config set <key> <value>
 
 # 重置配置
-dwrg config reset
+identityv config reset
 
 # 导出配置
-dwrg config export <文件路径>
+identityv config export <文件路径>
 
 # 导入配置
-dwrg config import <文件路径>
+identityv config import <文件路径>
 ```
 
 ## 命令设计对比
@@ -136,17 +136,17 @@ dwrg config import <文件路径>
 ### 优化前（冗余）
 ```bash
 # 冗余的--server参数
-dwrg server switch --server official
-dwrg server switch --server bserver
-dwrg server info --server official
+identityv server switch --server official
+identityv server switch --server bserver
+identityv server info --server official
 ```
 
 ### 优化后（简洁）
 ```bash
 # 直接使用服务器名称
-dwrg server switch official
-dwrg server switch bserver
-dwrg server info official
+identityv server switch official
+identityv server switch bserver
+identityv server info official
 ```
 
 ## 设计优势
@@ -176,20 +176,20 @@ dwrg server info official
 ### 1. 多参数情况
 ```bash
 # 当需要多个参数时，使用参数名
-dwrg account add --username user1 --password pass123 --server official
+identityv account add --username user1 --password pass123 --server official
 ```
 
 ### 2. 可选参数
 ```bash
 # 可选参数仍然使用参数名
-dwrg resource update --server official
-dwrg launch --account acc123
+identityv resource update --server official
+identityv launch --account acc123
 ```
 
 ### 3. 冲突解决
 ```bash
 # 如果服务器名称与子命令冲突，使用参数名
-dwrg server switch --help  # 查看帮助，而不是切换help服务器
+identityv server switch --help  # 查看帮助，而不是切换help服务器
 ```
 
 ## 用户反馈机制
@@ -197,21 +197,21 @@ dwrg server switch --help  # 查看帮助，而不是切换help服务器
 ### 1. 自动补全
 ```bash
 # 支持tab补全
-dwrg server switch <tab>  # 显示所有可用服务器
-dwrg account switch <tab>  # 显示所有可用账号
+identityv server switch <tab>  # 显示所有可用服务器
+identityv account switch <tab>  # 显示所有可用账号
 ```
 
 ### 2. 命令建议
 ```bash
 # 当用户输入错误时，提供建议
-dwrg server swich official  # 自动纠正为 switch
-dwrg account swtich acc123  # 自动纠正为 switch
+identityv server swich official  # 自动纠正为 switch
+identityv account swtich acc123  # 自动纠正为 switch
 ```
 
 ### 3. 交互式确认
 ```bash
 # 对于重要操作，提供确认提示
-$ dwrg server switch bserver
+$ identityv server switch bserver
 即将切换到B服，当前游戏进程将被终止。是否继续？(y/N): y
 ```
 
@@ -250,8 +250,8 @@ def switch(server: str):
     - test_server: 测试服
     
     示例：
-    dwrg server switch official
-    dwrg server switch bserver --force
+    identityv server switch official
+    identityv server switch bserver --force
     """
     pass
 ```

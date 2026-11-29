@@ -6,12 +6,13 @@
 ## 目录结构
 
 ```
-dwrg-cli-manager/
-├── src/dwrg_manager/               # 源码（唯一的包根）
+identityv-cli-manager/
+├── src/identityv_cli_manager/               # 源码（唯一的包根）
 │   ├── __init__.py                 # 版本号、作者、惰性 get_app()
 │   ├── main.py                     # 入口薄壳，仅再导出 cli.app
 │   ├── cli.py                      # 全部 Typer 命令定义（单 app + 子 app）
-│   ├── exceptions.py               # DWRGError 及 8 个子类
+│   ├── menu.py                     # 通用单选菜单（↑/↓、回车、Esc、快捷键）
+│   ├── exceptions.py               # IDVError 及 8 个子类
 │   ├── config/                     # 配置管理
 │   │   ├── models.py               # Config / AppConfig / ServerConfig / AccountConfig
 │   │   └── manager.py              # ConfigManager（原子写入 YAML/JSON）
@@ -33,6 +34,8 @@ dwrg-cli-manager/
 │   │   ├── downloader.py           # 并发下载 + 断点续传
 │   │   ├── validator.py            # MD5 / 大小校验
 │   │   ├── patcher.py              # 渠道服差异文件应用
+│   │   ├── tiers.py                # 画质档位包安装 / 校验 / 删除
+│   │   ├── predownload.py          # 增量包预下载与安全应用
 │   │   └── manager.py              # ResourceManager
 │   ├── launcher/                   # 启动管理
 │   │   ├── models.py               # LaunchConfig / LaunchResult / GameStatus
@@ -107,7 +110,7 @@ dwrg-cli-manager/
 ### 1. 入口层
 
 - **`main.py`**：只有一行有效代码 —— `from .cli import app`。真正的入口薄壳，
-  不含任何逻辑，避免 `python -m dwrg_manager.main` 与 console script 走两条路径。
+  不含任何逻辑，避免 `python -m identityv_cli_manager.main` 与 console script 走两条路径。
 - **`cli.py`**：唯一的 Typer `app` 定义处，挂载 `account` / `server` / `resource` /
   `launch` / `config` / `plugin` 六个子 app 以及 `help` / `diagnose` / `status` 三个顶层命令。
   用户可见的输出全部由 Rich 负责，日志走 stderr（`setup_logging(console=False)`）。
@@ -126,22 +129,22 @@ dwrg-cli-manager/
 ### 3. 支撑模块
 
 - **`security/`**：加密与输入校验的**唯一实现处**。
-  `crypto.py` 负责 Fernet 密钥（`~/.dwrg/keyfile`，0600）与 PBKDF2-HMAC-SHA256 密码哈希；
+  `crypto.py` 负责 Fernet 密钥（`~/.identityv_cli_manager/keyfile`，0600）与 PBKDF2-HMAC-SHA256 密码哈希；
   `validation.py` 收敛全部输入校验规则。
-  `src/dwrg_manager/utils/crypto.py` 与 `utils/security.py` 只是向后兼容的再导出，
+  `src/identityv_cli_manager/utils/crypto.py` 与 `utils/security.py` 只是向后兼容的再导出，
   不要在新代码里用。
 - **`i18n/`**：`translator.py` 提供 `t()` 与语言切换，locale 是普通 JSON，
   新增语言只需加一个文件并在 `SUPPORTED_LANGUAGES` 中登记。
 - **`utils/`**：无领域知识的通用能力。日志用标准库 `logging`（不引入 loguru），
   网络用 `aiohttp`，系统信息用 `psutil`。
-- **`exceptions.py`**：`DWRGError` 基类 + `ConfigError` / `AccountError` / `ServerError` /
+- **`exceptions.py`**：`IDVError` 基类 + `ConfigError` / `AccountError` / `ServerError` /
   `ResourceError` / `LaunchError` / `PluginError` / `SecurityError` / `ValidationError`。
   每个异常都能给出 `user_message()`，CLI 层统一把它渲染给用户。
 
 ## 数据模型的两条重要约定
 
 1. **`ServerConfig` 只有一个定义**，位于
-   `src/dwrg_manager/config/models.py`；`src/dwrg_manager/servers/models.py`
+   `src/identityv_cli_manager/config/models.py`；`src/identityv_cli_manager/servers/models.py`
    仅做再导出。历史上这两个文件各有一份字段不一致的定义，是当时最严重的坑。
 2. **`AccountConfig`（持久化）与 `Account`（运行时）是两种东西**。
    前者含 `encrypted_password` / `password_hash`，后者是去掉密钥材料后的业务视图。
@@ -149,7 +152,7 @@ dwrg-cli-manager/
 
 ## 测试结构
 
-- **`tests/unit/`**：与 `src/dwrg_manager` 下的模块一一对应，覆盖正常 / 边界 / 异常路径，
+- **`tests/unit/`**：与 `src/identityv_cli_manager` 下的模块一一对应，覆盖正常 / 边界 / 异常路径，
   异常统一用 `pytest.raises` 断言具体类型。全部标 `@pytest.mark.unit`。
   其中 `test_checkout.py` 专门覆盖秒级切换：首次切换建缓存、二次切换走缓存
   不触网、缓存损坏回落下载、大版本变化重置缓存、`sync` 四种状态、
@@ -158,8 +161,8 @@ dwrg-cli-manager/
   切换 → 导出 / 导入 → status），标 `@pytest.mark.integration`。
 - **`tests/performance/`**：导入耗时预算与大量渠道服下的列表规模，标
   `@pytest.mark.performance` + `@pytest.mark.slow`。
-- `tests/conftest.py` 会把 `HOME` / `USERPROFILE` / `XDG_CONFIG_HOME` / `DWRG_KEY_FILE`
-  全部重定向到 `tmp_path`，**测试不会污染真实的 `~/.config/dwrg` 与 `~/.dwrg`**。
+- `tests/conftest.py` 会把 `HOME` / `USERPROFILE` / `XDG_CONFIG_HOME` / `IDV_KEY_FILE`
+  全部重定向到 `tmp_path`，**测试不会污染真实的 `~/.config/identityv` 与 `~/.identityv_cli_manager`**。
 
 ## 设计原则
 
@@ -167,5 +170,5 @@ dwrg-cli-manager/
 2. **可扩展**：渠道服、语言、插件都是数据驱动的，新增不需要改核心代码。
 3. **用户友好**：命令与选项有中文帮助文本；错误信息带 `可用: a, b, c` 这类可执行提示。
 4. **安全可靠**：敏感信息加密落盘；所有外部输入先过
-   `src/dwrg_manager/security/validation.py`；
+   `src/identityv_cli_manager/security/validation.py`；
    配置文件采用「临时文件 + `os.replace`」原子写入。

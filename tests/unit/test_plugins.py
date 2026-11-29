@@ -1,20 +1,20 @@
 """插件系统的单元测试。
 
-所有测试均在 ``tmp_path`` 上构造插件目录与状态文件，不触碰真实 ``~/.dwrg``。
+所有测试均在 ``tmp_path`` 上构造插件目录与状态文件，不触碰真实 ``~/.identityv_cli_manager``。
 """
 
 from pathlib import Path
 
 import pytest
 
-from dwrg_manager.exceptions import PluginError, ValidationError
-from dwrg_manager.plugins import Plugin, PluginManager, PluginMeta, PluginState
+from identityv_cli_manager.exceptions import PluginError, ValidationError
+from identityv_cli_manager.plugins import Plugin, PluginManager, PluginMeta, PluginState
 
 #: 一个最小的合法插件模块模板，``{name}`` 会被替换为插件名。
 VALID_PLUGIN = '''\
 """测试用插件模块。"""
 
-from dwrg_manager.plugins import Plugin, PluginContext
+from identityv_cli_manager.plugins import Plugin, PluginContext
 
 
 class DemoPlugin(Plugin):

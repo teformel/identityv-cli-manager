@@ -13,15 +13,15 @@ from types import ModuleType
 
 import pytest
 
-from dwrg_manager.exceptions import PluginError
-from dwrg_manager.plugins import PluginManager, PluginState
-from dwrg_manager.plugins import manager as plugin_module
-from dwrg_manager.plugins.manager import _DefaultPluginContext
+from identityv_cli_manager.exceptions import PluginError
+from identityv_cli_manager.plugins import PluginManager, PluginState
+from identityv_cli_manager.plugins import manager as plugin_module
+from identityv_cli_manager.plugins.manager import _DefaultPluginContext
 
 pytestmark = pytest.mark.unit
 
 VALID_PLUGIN = """\
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class Demo(Plugin):
@@ -33,7 +33,7 @@ class Demo(Plugin):
 """
 
 FAILING_ENABLE_PLUGIN = """\
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class Demo(Plugin):
@@ -45,7 +45,7 @@ class Demo(Plugin):
 """
 
 FAILING_DISABLE_PLUGIN = """\
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class Demo(Plugin):
@@ -60,7 +60,7 @@ class Demo(Plugin):
 """
 
 FAILING_LOAD_PLUGIN = """\
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class Demo(Plugin):

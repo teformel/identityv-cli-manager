@@ -14,8 +14,8 @@ from typing import Any
 
 import pytest
 
-from dwrg_manager.servers import checkout as checkout_module
-from dwrg_manager.servers.checkout import (
+from identityv_cli_manager.servers import checkout as checkout_module
+from identityv_cli_manager.servers.checkout import (
     CACHE_DIR_NAME,
     CACHE_META_NAME,
     DEFAULT_ENDPOINTS,
@@ -281,7 +281,7 @@ class TestRestoreFailures:
             raise OSError("denied")
 
         monkeypatch.setattr(
-            "dwrg_manager.resources.validator.Validator.hash_file", fail_hash
+            "identityv_cli_manager.resources.validator.Validator.hash_file", fail_hash
         )
 
         assert (

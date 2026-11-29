@@ -1,5 +1,5 @@
 ---
-name: linux-cli-standards-dwrg
+name: linux-cli-standards-identityv
 description: 第五人格命令行管理器的Linux命令规范设计
 metadata:
   node_type: memory
@@ -46,125 +46,125 @@ metadata:
 ### 基础命令
 ```bash
 # 显示版本信息
-dwrg --version
-dwrg -V
+identityv --version
+identityv -V
 
 # 显示帮助信息
-dwrg --help
-dwrg -h
+identityv --help
+identityv -h
 
 # 显示详细帮助
-dwrg help <command>
-dwrg man <command>
+identityv help <command>
+identityv man <command>
 
 # 显示命令用法
-dwrg <command> --usage
+identityv <command> --usage
 ```
 
 ### 账号管理命令
 ```bash
 # 添加账号
-dwrg account add --username <用户名> --password <密码> [--server <渠道服>]
+identityv account add --username <用户名> --password <密码> [--server <渠道服>]
 
 # 列出所有账号
-dwrg account list [--server <渠道服>] [--format <格式>]
+identityv account list [--server <渠道服>] [--format <格式>]
 
 # 切换当前账号
-dwrg account switch <账号ID>
+identityv account switch <账号ID>
 
 # 删除账号
-dwrg account remove <账号ID>
+identityv account remove <账号ID>
 
 # 显示账号状态
-dwrg account status <账号ID>
+identityv account status <账号ID>
 
 # 账号登录
-dwrg account login <账号ID>
+identityv account login <账号ID>
 
 # 账号登出
-dwrg account logout
+identityv account logout
 ```
 
 ### 渠道服管理命令
 ```bash
 # 列出所有渠道服
-dwrg server list [--format <格式>]
+identityv server list [--format <格式>]
 
 # 显示当前渠道服
-dwrg server current
+identityv server current
 
 # 检测渠道服状态
-dwrg server detect
+identityv server detect
 
 # 切换渠道服
-dwrg server switch <渠道服名称> [--force]
+identityv server switch <渠道服名称> [--force]
 
 # 显示渠道服信息
-dwrg server show <渠道服名称>
+identityv server show <渠道服名称>
 
 # 设置默认渠道服
-dwrg server set-default <渠道服名称>
+identityv server set-default <渠道服名称>
 ```
 
 ### 资源管理命令
 ```bash
 # 检查游戏文件完整性
-dwrg resource check [--server <渠道服>]
+identityv resource check [--server <渠道服>]
 
 # 更新游戏资源
-dwrg resource update [--server <渠道服>] [--force]
+identityv resource update [--server <渠道服>] [--force]
 
 # 清理缓存
-dwrg resource clean [--all]
+identityv resource clean [--all]
 
 # 显示缓存信息
-dwrg resource info [--server <渠道服>]
+identityv resource info [--server <渠道服>]
 
 # 验证游戏文件
-dwrg resource verify [--server <渠道服>]
+identityv resource verify [--server <渠道服>]
 ```
 
 ### 启动管理命令
 ```bash
 # 启动游戏
-dwrg launch [--account <账号ID>] [--server <渠道服>] [--verbose]
+identityv launch [--account <账号ID>] [--server <渠道服>] [--verbose]
 
 # 启动诊断
-dwrg diagnose [--output <文件>]
+identityv diagnose [--output <文件>]
 
 # 显示启动状态
-dwrg status
+identityv status
 
 # 停止游戏进程
-dwrg stop [--force]
+identityv stop [--force]
 ```
 
 ### 配置管理命令
 ```bash
 # 显示配置
-dwrg config show [--key <键>] [--format <格式>]
+identityv config show [--key <键>] [--format <格式>]
 
 # 设置配置值
-dwrg config set <键> <值>
+identityv config set <键> <值>
 
 # 删除配置项
-dwrg config unset <键>
+identityv config unset <键>
 
 # 重置配置
-dwrg config reset [--all]
+identityv config reset [--all]
 
 # 导出配置
-dwrg config export [--output <文件>] [--format <格式>]
+identityv config export [--output <文件>] [--format <格式>]
 
 # 导入配置
-dwrg config import [--input <文件>] [--format <格式>]
+identityv config import [--input <文件>] [--format <格式>]
 ```
 
 ## 输出格式设计
 
 ### 1. 默认格式（人类可读）
 ```bash
-$ dwrg server list
+$ identityv server list
 官方服    active    1.0.0    CN
 B服      active    1.0.0    CN
 测试服   inactive  1.0.0    CN
@@ -172,7 +172,7 @@ B服      active    1.0.0    CN
 
 ### 2. JSON格式（机器可解析）
 ```bash
-$ dwrg server list --format json
+$ identityv server list --format json
 {
   "servers": [
     {
@@ -193,7 +193,7 @@ $ dwrg server list --format json
 
 ### 3. 表格格式（清晰易读）
 ```bash
-$ dwrg account list --format table
+$ identityv account list --format table
 +----------+-----------+---------+---------------------+
 | 账号ID   | 用户名    | 渠道服  | 最后登录时间        |
 +----------+-----------+---------+---------------------+
@@ -206,14 +206,14 @@ $ dwrg account list --format table
 
 ### 1. 确认提示
 ```bash
-$ dwrg server switch B服
+$ identityv server switch B服
 即将切换到B服，当前游戏进程将被终止。
 是否继续？[y/N]: y
 ```
 
 ### 2. 进度反馈
 ```bash
-$ dwrg resource update
+$ identityv resource update
 正在检查更新... [████████████████] 100%
 下载更新包... ████████████ 75%
 完成！
@@ -221,7 +221,7 @@ $ dwrg resource update
 
 ### 3. 错误处理
 ```bash
-$ dwrg server switch invalid-server
+$ identityv server switch invalid-server
 错误：无效的渠道服名称 'invalid-server'
 可用渠道服：官方服, B服, 测试服
 ```
@@ -231,46 +231,46 @@ $ dwrg server switch invalid-server
 ### 1. 批量操作
 ```bash
 # 批量添加账号
-dwrg account add --file accounts.txt
+identityv account add --file accounts.txt
 
 # 批量切换渠道服
-dwrg server switch --all official
+identityv server switch --all official
 ```
 
 ### 2. 条件过滤
 ```bash
 # 只显示活跃的账号
-dwrg account list --status active
+identityv account list --status active
 
 # 只显示特定版本的渠道服
-dwrg server list --version 1.0.0
+identityv server list --version 1.0.0
 ```
 
 ### 3. 管道支持
 ```bash
 # 过滤活跃的渠道服
-dwrg server list | grep active
+identityv server list | grep active
 
 # 统计账号数量
-dwrg account list | wc -l
+identityv account list | wc -l
 ```
 
 ## 配置文件支持
 
 ### 1. 全局配置
 ```bash
-~/.config/dwrg/config
+~/.config/identityv/config
 ```
 
 ### 2. 项目配置
 ```bash
-./.dwrg/config
+./.identityv_cli_manager/config
 ```
 
 ### 3. 环境变量
 ```bash
-export DWRG_SERVER=official
-export DWRG_ACCOUNT=acc123
+export IDV_SERVER=official
+export IDV_ACCOUNT=acc123
 ```
 
 ## 实现建议
@@ -334,10 +334,10 @@ git status
 git add file.txt
 git commit -m "message"
 
-# dwrg
-dwrg status
-dwrg account add --username user
-dwrg server switch official
+# identityv
+identityv status
+identityv account add --username user
+identityv server switch official
 ```
 
 ### 2. 与docker命令对比
@@ -347,10 +347,10 @@ docker ps
 docker run image
 docker stop container
 
-# dwrg
-dwrg server list
-dwrg launch
-dwrg stop
+# identityv
+identityv server list
+identityv launch
+identityv stop
 ```
 
 ### 3. 与npm命令对比
@@ -360,10 +360,10 @@ npm install
 npm run build
 npm test
 
-# dwrg
-dwrg resource update
-dwrg launch
-dwrg diagnose
+# identityv
+identityv resource update
+identityv launch
+identityv diagnose
 ```
 
 ## 最佳实践

@@ -1,7 +1,7 @@
 """
 工具模块单元测试
 
-覆盖 :mod:`dwrg_manager.utils` 下 logger / system / version / network 的纯逻辑：
+覆盖 :mod:`identityv_cli_manager.utils` 下 logger / system / version / network 的纯逻辑：
 日志初始化、系统信息格式化、进程与命令封装、版本转发以及网络请求的异常包装。
 所有网络与子进程调用均被替换为测试替身。
 """
@@ -17,14 +17,18 @@ from typing import Any
 import aiohttp
 import pytest
 
-from dwrg_manager import __version__
-from dwrg_manager.exceptions import ServerError
-from dwrg_manager.utils import logger as logger_module
-from dwrg_manager.utils import network as network_module
-from dwrg_manager.utils import system as system_module
-from dwrg_manager.utils import updater as updater_module
-from dwrg_manager.utils.logger import default_log_file, get_logger, setup_logging
-from dwrg_manager.utils.network import (
+from identityv_cli_manager import __version__
+from identityv_cli_manager.exceptions import ServerError
+from identityv_cli_manager.utils import logger as logger_module
+from identityv_cli_manager.utils import network as network_module
+from identityv_cli_manager.utils import system as system_module
+from identityv_cli_manager.utils import updater as updater_module
+from identityv_cli_manager.utils.logger import (
+    default_log_file,
+    get_logger,
+    setup_logging,
+)
+from identityv_cli_manager.utils.network import (
     _timeout,
     check_server_status,
     detect_game_version,
@@ -32,8 +36,8 @@ from dwrg_manager.utils.network import (
     fetch_json,
     ping_server,
 )
-from dwrg_manager.utils.system import SystemManager
-from dwrg_manager.utils.updater import (
+from identityv_cli_manager.utils.system import SystemManager
+from identityv_cli_manager.utils.updater import (
     STATUS_OUTDATED,
     STATUS_UNKNOWN,
     STATUS_UP_TO_DATE,
@@ -46,7 +50,7 @@ from dwrg_manager.utils.updater import (
     check_latest_version,
     check_latest_version_async,
 )
-from dwrg_manager.utils.version import get_version
+from identityv_cli_manager.utils.version import get_version
 
 
 @pytest.mark.unit
@@ -55,7 +59,7 @@ class TestLoggerSetup:
 
     def test_setup_logging_returns_configured_logger(self, tmp_path: Path) -> None:
         """初始化应返回带文件处理器的根日志器。"""
-        log_file = tmp_path / "dwrg.log"
+        log_file = tmp_path / "identityv.log"
 
         logger = setup_logging(level="DEBUG", log_file=log_file, force=True)
 
@@ -67,7 +71,7 @@ class TestLoggerSetup:
         self, tmp_path: Path
     ) -> None:
         """传入空字符串应关闭文件日志。"""
-        log_file = tmp_path / "dwrg.log"
+        log_file = tmp_path / "identityv.log"
         setup_logging(log_file=log_file, force=True)
 
         logger = setup_logging(log_file="", force=True)
@@ -76,7 +80,7 @@ class TestLoggerSetup:
 
     def test_setup_logging_is_idempotent_without_force(self, tmp_path: Path) -> None:
         """重复调用不应重复挂载处理器。"""
-        log_file = tmp_path / "dwrg.log"
+        log_file = tmp_path / "identityv.log"
         first = setup_logging(log_file=log_file, force=True)
         handler_count = len(first.handlers)
 
@@ -87,16 +91,16 @@ class TestLoggerSetup:
 
     def test_get_logger_returns_named_logger(self) -> None:
         """``get_logger`` 应返回对应名称的日志器。"""
-        logger = get_logger("dwrg.tests")
+        logger = get_logger("identityv.tests")
 
         assert isinstance(logger, logging.Logger)
-        assert logger.name == "dwrg.tests"
+        assert logger.name == "identityv.tests"
 
-    def test_default_log_file_points_into_dwrg_dir(self) -> None:
-        """默认日志文件应位于 ``.dwrg/logs`` 之下。"""
+    def test_default_log_file_points_into_identityv_dir(self) -> None:
+        """默认日志文件应位于 ``.identityv_cli_manager/logs`` 之下。"""
         path = default_log_file()
 
-        assert path.name == "dwrg.log"
+        assert path.name == "identityv.log"
         assert path.parent.name == "logs"
 
 

@@ -1,5 +1,5 @@
 """
-基础用法示例（以库的形式调用 ``dwrg_manager``）
+基础用法示例（以库的形式调用 ``identityv_cli_manager``）
 
 演示如何不走 CLI、直接在 Python 里使用配置 / 渠道服 / 账号三个管理器：
 列出渠道服、新增渠道服、创建与切换账号、校验密码、读取当前状态。
@@ -8,7 +8,7 @@
 
     python examples/basic_usage.py
 
-示例全程使用**临时配置文件与临时密钥**，不会读写 ``~/.config/dwrg`` 与 ``~/.dwrg``。
+示例全程使用**临时配置文件与临时密钥**，不会读写 ``~/.config/identityv`` 与 ``~/.identityv_cli_manager``。
 """
 
 import os
@@ -17,14 +17,14 @@ import tempfile
 from pathlib import Path
 
 try:  # 已通过 pip install -e . 安装时直接导入
-    from dwrg_manager.accounts.manager import AccountManager
-    from dwrg_manager.config.manager import ConfigManager
-    from dwrg_manager.servers.manager import ServerManager
+    from identityv_cli_manager.accounts.manager import AccountManager
+    from identityv_cli_manager.config.manager import ConfigManager
+    from identityv_cli_manager.servers.manager import ServerManager
 except ModuleNotFoundError:  # 未安装时回退到源码目录
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-    from dwrg_manager.accounts.manager import AccountManager
-    from dwrg_manager.config.manager import ConfigManager
-    from dwrg_manager.servers.manager import ServerManager
+    from identityv_cli_manager.accounts.manager import AccountManager
+    from identityv_cli_manager.config.manager import ConfigManager
+    from identityv_cli_manager.servers.manager import ServerManager
 
 #: 示例账号的用户名（3-20 位字母 / 数字 / 下划线）
 DEMO_USERNAME = "demo_player"
@@ -42,10 +42,10 @@ def main() -> int:
     Returns:
         进程退出码，``0`` 表示全部步骤正常完成。
     """
-    with tempfile.TemporaryDirectory(prefix="dwrg-example-") as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="identityv-example-") as tmp_dir:
         tmp = Path(tmp_dir)
         # 隔离环境：密钥文件与配置文件都落在临时目录
-        os.environ["DWRG_KEY_FILE"] = str(tmp / "keyfile")
+        os.environ["IDV_KEY_FILE"] = str(tmp / "keyfile")
 
         config = ConfigManager(tmp / "config.yaml")
         servers = ServerManager(config)

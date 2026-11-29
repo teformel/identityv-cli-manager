@@ -1,6 +1,6 @@
 # 资源管理
 
-资源管理负责游戏文件的完整性检查、增量更新与缓存维护，实现位于 `dwrg_manager.resources`。
+资源管理负责游戏文件的完整性检查、增量更新与缓存维护，实现位于 `identityv_cli_manager.resources`。
 
 ## 一、总体组成
 
@@ -10,6 +10,8 @@
 | `Downloader` | `downloader.py` | 并发下载、退避重试、断点续传、原子落盘 |
 | `Validator` | `validator.py` | 分块流式哈希、全量校验、抽样快速校验、体积格式化 |
 | `Patcher` | `patcher.py` | 清单比对、下载编排、失效文件删除、本地清单落盘 |
+| `ResourceTierManager` | `tiers.py` | 画质档位包安装 / 校验 / 删除与默认档位状态 |
+| `PredownloadManager` | `predownload.py` | 增量包配置解析、预下载、zip 安全解压应用 |
 | 数据模型 | `models.py` | 清单 / 文件 / 任务 / 结果 / 计划等结构体 |
 
 `ResourceManager` 只做「装配」，真正的下载 / 校验 / 比对逻辑分别在三个子模块。
@@ -18,9 +20,9 @@
 
 | 路径 | 说明 |
 |------|------|
-| `data_dir` | 数据根目录，来自 `app.data_dir`（默认 `~/.dwrg`） |
+| `data_dir` | 数据根目录，来自 `app.data_dir`（默认 `~/.identityv_cli_manager`） |
 | `data_dir/game` | 游戏资源根目录（`game_dir`），清单文件按 `path` 落在此处 |
-| `cache_dir` | 缓存目录，来自 `app.cache_dir`（默认 `~/.dwrg/cache`） |
+| `cache_dir` | 缓存目录，来自 `app.cache_dir`（默认 `~/.identityv_cli_manager/cache`） |
 | `data_dir/manifest.json` | 本地已记录的资源清单（由 `Patcher` 读写） |
 
 三个目录在 `ResourceManager` 初始化时自动创建。
@@ -255,4 +257,45 @@ flowchart LR
 
 > 默认资源源是国际服 CDN 直链；在离线或网络受限环境下，资源类命令通常表现为
 > 「检查结果全 0 / 更新失败」，属预期行为。需要完全离线管理时，先用
-> `dwrg resource index <DIR>` 生成清单，再以 `--source local` 运行。
+> `identityv resource index <DIR>` 生成清单，再以 `--source local` 运行。
+
+## 十、画质档位包与增量包
+
+### 1. 画质档位包 `ResourceTierManager`
+
+档位包按 `sd` / `hd` / `uhd` 独立安装到：
+
+```text
+<game_dir>/Client/Content/SD|HD|UHD
+<game_dir>/.identityv_cli_manager/resource_state.json   # active_tier + installed 记录
+```
+
+来源优先级为 `--config-url` → `app.quality_packs[tier]`，支持：
+
+| 来源 | 行为 |
+|------|------|
+| 本地目录 | 内容合并复制到档位目录 |
+| 本地 / 远程 `.zip` | 安全解压到档位目录（拒绝绝对路径与 `..`） |
+| 远程非 zip | 明确拒绝；`.exe` 安装器不会被静默执行 |
+
+档位目录存在 `manifest.json`（`files[].path/size/md5`）时，安装前会先做完整性
+校验，通过则复用；`--force-md5` 强制重新安装。删除档位会移除目录、缓存 zip 与
+安装登记，若删除的是默认档位同时清空选择。
+
+### 2. 增量包 `PredownloadManager`
+
+增量包清单来自 `--config-url` 或 `app.predownload_config_url` 指向的 JSON：
+
+```json
+{
+  "version": "1.2.0",
+  "packs": [
+    {"name": "hd", "url": "https://example.com/hd_1.2.0.zip", "size": 123, "md5": "..."}
+  ]
+}
+```
+
+下载缓存位于 `<cache_dir>/predownloads/<version>/`，状态记录在
+`<game_dir>/.identityv_cli_manager/predownload_state.json`；`predownload --apply`
+会逐个安全解压到游戏目录。未配置地址或没有已下载包时均返回明确错误，不会
+凭空猜测官方补丁地址。

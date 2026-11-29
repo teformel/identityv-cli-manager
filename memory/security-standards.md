@@ -1,5 +1,5 @@
 ---
-name: security-standards-dwrg
+name: security-standards-identityv
 description: 第五人格命令行管理器的安全标准和规范
 metadata:
   node_type: memory
@@ -48,7 +48,7 @@ metadata:
 ### 1. 敏感数据保护
 
 ```python
-# src/dwrg_manager/utils/security.py
+# src/identityv_cli_manager/utils/security.py
 import os
 import secrets
 from typing import Optional, Dict, Any
@@ -73,7 +73,7 @@ class SecurityManager:
         kdf = PBKDF2HMAC(
             algorithm=hashes.SHA256(),
             length=32,
-            salt=b'dwrg_cli_salt_2026',
+            salt=b'identityv_cli_salt_2026',
             iterations=100000,
         )
         return base64.urlsafe_b64encode(kdf.derive(self.master_key))
@@ -119,13 +119,13 @@ class SecurityManager:
 ### 2. 配置文件安全
 
 ```python
-# src/dwrg_manager/config/security.py
+# src/identityv_cli_manager/config/security.py
 import os
 import json
 from pathlib import Path
 from typing import Dict, Any, Optional
 from pydantic import BaseSettings, Field
-from dwrg_manager.utils.security import SecurityManager
+from identityv_cli_manager.utils.security import SecurityManager
 
 class SecurityConfig(BaseSettings):
     """安全配置"""
@@ -159,7 +159,7 @@ class SecurityConfig(BaseSettings):
     max_file_size: int = Field(default=100, ge=1, le=1000, description="最大文件大小（MB）")
     
     class Config:
-        env_prefix = "DWRG_SECURITY_"
+        env_prefix = "IDV_SECURITY_"
 
 class SecureConfigManager:
     """安全配置管理器"""
@@ -212,11 +212,11 @@ class SecureConfigManager:
 ### 3. 输入验证和输出编码
 
 ```python
-# src/dwrg_manager/utils/validation.py
+# src/identityv_cli_manager/utils/validation.py
 import re
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, validator, EmailStr
-from dwrg_manager.utils.security import SecurityError
+from identityv_cli_manager.utils.security import SecurityError
 
 class AccountInput(BaseModel):
     """账号输入模型"""
@@ -327,13 +327,13 @@ class SecureInputProcessor:
 ### 1. 安全HTTP客户端
 
 ```python
-# src/dwrg_manager/utils/http_client.py
+# src/identityv_cli_manager/utils/http_client.py
 import aiohttp
 import asyncio
 import ssl
 from typing import Dict, Any, Optional, List
 from urllib.parse import urlparse
-from dwrg_manager.utils.security import SecurityError, SecurityConfig
+from identityv_cli_manager.utils.security import SecurityError, SecurityConfig
 
 class SecureHTTPClient:
     """安全HTTP客户端"""
@@ -362,7 +362,7 @@ class SecureHTTPClient:
     def _get_default_headers(self) -> Dict[str, str]:
         """获取默认请求头"""
         return {
-            'User-Agent': 'DWRG-CLI-Manager/1.0.0',
+            'User-Agent': 'IDV-CLI-Manager/1.0.0',
             'Accept': 'application/json',
             'Content-Type': 'application/json',
             'Accept-Encoding': 'gzip, deflate'
@@ -448,7 +448,7 @@ class SecureHTTPClient:
 ### 2. 网络安全监控
 
 ```python
-# src/dwrg_manager/monitoring/security_monitor.py
+# src/identityv_cli_manager/monitoring/security_monitor.py
 import time
 import threading
 from typing import Dict, List, Optional
@@ -576,7 +576,7 @@ class SecurityMonitor:
 ### 1. 进程安全管理
 
 ```python
-# src/dwrg_manager/utils/process_security.py
+# src/identityv_cli_manager/utils/process_security.py
 import os
 import sys
 import subprocess
@@ -584,7 +584,7 @@ import psutil
 import signal
 from typing import List, Optional, Dict, Any
 from pathlib import Path
-from dwrg_manager.utils.security import SecurityError
+from identityv_cli_manager.utils.security import SecurityError
 
 class ProcessManager:
     """进程管理器"""
@@ -592,8 +592,8 @@ class ProcessManager:
     def __init__(self):
         self.allowed_processes = [
             'python',
-            'dwrg-cli',
-            'dwrg-manager'
+            'identityv-cli',
+            'identityv-manager'
         ]
         self.allowed_directories = [
             sys.prefix,
@@ -711,20 +711,20 @@ class ProcessManager:
 ### 2. 文件系统安全
 
 ```python
-# src/dwrg_manager/utils/file_security.py
+# src/identityv_cli_manager/utils/file_security.py
 import os
 import shutil
 import stat
 from pathlib import Path
 from typing import List, Optional, Dict, Any
-from dwrg_manager.utils.security import SecurityError
+from identityv_cli_manager.utils.security import SecurityError
 
 class FileManager:
     """文件管理器"""
     
     def __init__(self, security_config):
         self.security_config = security_config
-        self.base_directory = Path.home() / '.dwrg-cli'
+        self.base_directory = Path.home() / '.identityv_cli_manager-cli'
         self._ensure_directory_structure()
     
     def _ensure_directory_structure(self):
@@ -875,9 +875,9 @@ class FileManager:
 import pytest
 import tempfile
 from pathlib import Path
-from dwrg_manager.utils.security import SecurityManager, SecurityError
-from dwrg_manager.utils.validation import AccountInput, SecureInputProcessor
-from dwrg_manager.utils.http_client import SecureHTTPClient
+from identityv_cli_manager.utils.security import SecurityManager, SecurityError
+from identityv_cli_manager.utils.validation import AccountInput, SecureInputProcessor
+from identityv_cli_manager.utils.http_client import SecureHTTPClient
 
 class TestSecurityManager:
     """安全管理器测试"""
@@ -968,7 +968,7 @@ class TestHTTPSecurity:
     
     def setup_method(self):
         """测试前设置"""
-        from dwrg_manager.config.security import SecurityConfig
+        from identityv_cli_manager.config.security import SecurityConfig
         self.security_config = SecurityConfig()
         self.http_client = SecureHTTPClient(self.security_config)
     
@@ -1009,9 +1009,9 @@ class TestHTTPSecurity:
 ```python
 # tests/security/test_penetration.py
 import pytest
-from dwrg_manager.utils.security import SecurityManager
-from dwrg_manager.utils.file_security import FileManager
-from dwrg_manager.utils.process_security import ProcessManager
+from identityv_cli_manager.utils.security import SecurityManager
+from identityv_cli_manager.utils.file_security import FileManager
+from identityv_cli_manager.utils.process_security import ProcessManager
 
 class TestPenetrationTesting:
     """渗透测试"""
@@ -1051,7 +1051,7 @@ class TestPenetrationTesting:
     
     def test_xss_attempt(self):
         """测试XSS攻击"""
-        from dwrg_manager.utils.validation import SecureInputProcessor
+        from identityv_cli_manager.utils.validation import SecureInputProcessor
         
         processor = SecureInputProcessor()
         

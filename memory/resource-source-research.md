@@ -68,7 +68,7 @@ InstallerSha256: F25AB7E8CC61C4626A6D67D65DEE68F147D2E12F8C804A08E46D1BB5B357635
 | `g18/g37/g55/g66/g79/g83/g92/g101/g103/g110/g112/g120/g130`.update.netease.com | ✅ 存在 | 各游戏各自的更新服务 |
 | `g45/g142/g152/g162`.update.netease.com | ❌ 不存在 | 编号空洞 |
 | `id5.update.netease.com` | ❌ NXDOMAIN | **`id5` 只是官网/下载站的标识，不是 UNISDK gamecode** |
-| `dwrg` / `idv` / `nt`.update.netease.com | ❌ NXDOMAIN | 同上 |
+| `identityv` / `idv` / `nt`.update.netease.com | ❌ NXDOMAIN | 同上 |
 
 **结论：第五人格的 UNISDK gamecode 猜不出来，必须抓包或读客户端目录。**
 
@@ -136,7 +136,7 @@ GET https://x19.update.netease.com/cdnversion/obt_h5version.json
 
 ## 五、落到代码上要做的事（不依赖真 manifest）
 
-当前 `src/dwrg_manager/resources/manager.py` 里的资源服务器是**编造的**：
+当前 `src/identityv_cli_manager/resources/manager.py` 里的资源服务器是**编造的**：
 
 ```python
 ResourceServer(name="official", endpoint="https://resources.identityv.com", ...)
@@ -148,7 +148,7 @@ ResourceServer(name="backup",   endpoint="https://backup.resources.identityv.com
 1. **删掉编造域名**，资源源改为从 config 读取。
 2. 新增 `HttpIndexTransport`：给一组直链，`HEAD` 拿 `Content-Length` + `ETag` + `Last-Modified`，就地构造 `ResourceManifest`。
    → **零 manifest 也能跑真数据**，`Validator` 用 ETag 当 MD5（带 `-N` 后缀时回落 SHA256/大小）。
-3. 新增 `dwrg resource index --dir <游戏目录> -o manifest.json`：扫描本地目录生成清单（path/size/md5）。
+3. 新增 `identityv resource index --dir <游戏目录> -o manifest.json`：扫描本地目录生成清单（path/size/md5）。
    → 让「全量文件 / 增量更新 / MD5 校验」三条需求在不接触私有接口的前提下闭环。
 4. `resource check/update` 接 winget-pkgs（经 jsDelivr 或 GitHub API，本机 `raw.githubusercontent.com` DNS 不通）。
 5. 版本检查：优先读游戏目录里的版本字段；读不到再回落 winget。

@@ -13,10 +13,10 @@ from pathlib import Path
 # 添加项目路径
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from dwrg_manager.config.manager import ConfigManager
-from dwrg_manager.accounts.manager import AccountManager
-from dwrg_manager.accounts.models import Account
-from dwrg_manager.utils.security import encrypt_data, decrypt_data, generate_key
+from identityv_cli_manager.config.manager import ConfigManager
+from identityv_cli_manager.accounts.manager import AccountManager
+from identityv_cli_manager.accounts.models import Account
+from identityv_cli_manager.utils.security import encrypt_data, decrypt_data, generate_key
 
 def test_account_creation():
     """测试账号创建功能"""

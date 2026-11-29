@@ -13,13 +13,13 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from dwrg_manager.cli import app
-from dwrg_manager.servers import manager as servers_manager_module
+from identityv_cli_manager.cli import app
+from identityv_cli_manager.servers import manager as servers_manager_module
 
 PLUGIN_SOURCE = '''\
 """测试插件。"""
 
-from dwrg_manager.plugins import Plugin
+from identityv_cli_manager.plugins import Plugin
 
 
 class DemoPlugin(Plugin):

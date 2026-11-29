@@ -1,5 +1,5 @@
 ---
-name: ci-cd-standards-dwrg
+name: ci-cd-standards-identityv
 description: 第五人格命令行管理器的CI/CD流程和标准
 metadata:
   node_type: memory
@@ -107,7 +107,7 @@ jobs:
         
     - name: 运行测试
       run: |
-        uv run pytest --cov=dwrg_manager --cov-report=xml --cov-report=term-missing
+        uv run pytest --cov=identityv_cli_manager --cov-report=xml --cov-report=term-missing
         
     - name: 上传覆盖率报告
       uses: codecov/codecov-action@v3
@@ -187,7 +187,7 @@ jobs:
         
     - name: 运行单元测试
       run: |
-        uv run pytest tests/unit/ -v --cov=dwrg_manager.unit
+        uv run pytest tests/unit/ -v --cov=identityv_cli_manager.unit
         
   integration-tests:
     name: 集成测试
@@ -210,7 +210,7 @@ jobs:
         
     - name: 运行集成测试
       run: |
-        uv run pytest tests/integration/ -v --cov=dwrg_manager.integration
+        uv run pytest tests/integration/ -v --cov=identityv_cli_manager.integration
         
   performance-tests:
     name: 性能测试
@@ -233,7 +233,7 @@ jobs:
         
     - name: 运行性能测试
       run: |
-        uv run pytest tests/performance/ -v --cov=dwrg_manager.performance
+        uv run pytest tests/performance/ -v --cov=identityv_cli_manager.performance
         
   e2e-tests:
     name: 端到端测试
@@ -256,7 +256,7 @@ jobs:
         
     - name: 运行端到端测试
       run: |
-        uv run pytest tests/e2e/ -v --cov=dwrg_manager.e2e
+        uv run pytest tests/e2e/ -v --cov=identityv_cli_manager.e2e
 ```
 
 ### 4. 安全扫描工作流
@@ -518,7 +518,7 @@ jobs:
         
     - name: 检查测试覆盖率
       run: |
-        coverage=$(uv run pytest --cov=dwrg_manager --cov-report=term-missing | grep -o 'total.*%' | awk '{print $2}')
+        coverage=$(uv run pytest --cov=identityv_cli_manager --cov-report=term-missing | grep -o 'total.*%' | awk '{print $2}')
         if (( $(echo "$coverage < 90" | bc -l) )); then
           echo "测试覆盖率不足: $coverage%"
           exit 1
@@ -568,7 +568,7 @@ jobs:
 environments:
   development:
     name: Development
-    url: https://dev.dwrg-cli.com
+    url: https://dev.identityv_cli_manager-cli.com
     variables:
       DEBUG: "true"
       LOG_LEVEL: "DEBUG"
@@ -576,19 +576,19 @@ environments:
       
   staging:
     name: Staging
-    url: https://staging.dwrg-cli.com
+    url: https://staging.identityv_cli_manager-cli.com
     variables:
       DEBUG: "false"
       LOG_LEVEL: "INFO"
-      DATABASE_URL: "postgresql://user:pass@staging-db:5432/dwrg"
+      DATABASE_URL: "postgresql://user:pass@staging-db:5432/identityv"
       
   production:
     name: Production
-    url: https://dwrg-cli.com
+    url: https://identityv-cli.com
     variables:
       DEBUG: "false"
       LOG_LEVEL: "INFO"
-      DATABASE_URL: "postgresql://user:pass@prod-db:5432/dwrg"
+      DATABASE_URL: "postgresql://user:pass@prod-db:5432/identityv"
 ```
 
 ### 2. 密钥管理

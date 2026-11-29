@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dwrg-cli-manager"
+name = "identityv-cli-manager"
 version = "1.0.0"
 description = "第五人格游戏多渠道服和多账号管理工具"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "DWRG Team", email = "team@dwrg.com"},
+    {name = "Identity V Team", email = "team@dwrg.com"},
 ]
 keywords = ["cli", "gaming", "identity-v", "server-management", "account-management"]
 classifiers = [
@@ -34,6 +34,7 @@ dependencies = [
     "cryptography>=41.0.0",
     "psutil>=5.9.0",
     "pyyaml>=6.0.0",
+    "prompt-toolkit>=3.0.48,<4",
 ]
 
 [project.optional-dependencies]
@@ -56,13 +57,13 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dwrg-team/dwrg-cli-manager"
-Repository = "https://github.com/dwrg-team/dwrg-cli-manager"
-Documentation = "https://dwrg-cli-manager.readthedocs.io"
-"Bug Tracker" = "https://github.com/dwrg-team/dwrg-cli-manager/issues"
+Homepage = "https://github.com/dwrg-team/identityv-cli-manager"
+Repository = "https://github.com/dwrg-team/identityv-cli-manager"
+Documentation = "https://identityv-cli-manager.readthedocs.io"
+"Bug Tracker" = "https://github.com/dwrg-team/identityv-cli-manager/issues"
 
 [project.scripts]
-dwrg = "dwrg_manager.main:app"
+identityv = "identityv_cli_manager.main:app"
 
 [tool.hatch.build.targets.sdist]
 include = [
@@ -75,7 +76,7 @@ include = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/dwrg_manager"]
+packages = ["src/identityv_cli_manager"]
 
 [tool.ruff]
 line-length = 88

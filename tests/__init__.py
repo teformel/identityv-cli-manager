@@ -1,1 +1,1 @@
-"""dwrg-manager 测试包。"""
+"""identityv-manager 测试包。"""

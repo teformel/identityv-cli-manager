@@ -8,19 +8,26 @@
 - 传输层异常与本地清单损坏时的降级；
 - 缓存清理与统计失败时返回安全值。
 
-所有测试均使用 ``tmp_path`` 与假传输层，不访问真实网络，也不触碰真实 ``~/.dwrg``。
+所有测试均使用 ``tmp_path`` 与假传输层，不访问真实网络，也不触碰真实 ``~/.identityv_cli_manager``。
 """
 
 from pathlib import Path
 
 import pytest
 
-from dwrg_manager.config.manager import ConfigManager
-from dwrg_manager.resources import manager as manager_module
-from dwrg_manager.resources.manager import ResourceManager
-from dwrg_manager.resources.models import ResourceFile, ResourceManifest, ResourceServer
-from dwrg_manager.resources.transports import HttpIndexTransport, LocalIndexTransport
-from dwrg_manager.resources.validator import Validator
+from identityv_cli_manager.config.manager import ConfigManager
+from identityv_cli_manager.resources import manager as manager_module
+from identityv_cli_manager.resources.manager import ResourceManager
+from identityv_cli_manager.resources.models import (
+    ResourceFile,
+    ResourceManifest,
+    ResourceServer,
+)
+from identityv_cli_manager.resources.transports import (
+    HttpIndexTransport,
+    LocalIndexTransport,
+)
+from identityv_cli_manager.resources.validator import Validator
 
 
 # --------------------------------------------------------------------------- #

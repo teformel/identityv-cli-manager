@@ -1,5 +1,5 @@
 ---
-name: documentation-standards-dwrg
+name: documentation-standards-identityv
 description: 第五人格命令行管理器的文档标准和规范
 metadata:
   node_type: memory
@@ -118,7 +118,7 @@ docs/
 
 ```python
 # 好的代码示例
-from dwrg_manager import AccountManager, ServerManager
+from identityv_cli_manager import AccountManager, ServerManager
 
 # 初始化管理器
 account_manager = AccountManager()
@@ -137,8 +137,8 @@ print(f"账号创建成功: {account.username}")
 
 ```python
 # 好的错误处理示例
-from dwrg_manager.accounts import AccountError
-from dwrg_manager.utils.logger import logger
+from identityv_cli_manager.accounts import AccountError
+from identityv_cli_manager.utils.logger import logger
 
 try:
     account = account_manager.create_account(
@@ -160,8 +160,8 @@ except Exception as e:
 ```python
 # 好的最佳实践示例
 import asyncio
-from dwrg_manager.resources import ResourceManager
-from dwrg_manager.utils.logger import logger
+from identityv_cli_manager.resources import ResourceManager
+from identityv_cli_manager.utils.logger import logger
 
 async def update_game_resources():
     """更新游戏资源的最佳实践示例"""
@@ -286,18 +286,18 @@ else:
 
 ```bash
 # 安装最新版本
-pip install dwrg-cli-manager
+pip install identityv-cli-manager
 
 # 安装特定版本
-pip install dwrg-cli-manager==1.0.0
+pip install identityv-cli-manager==1.0.0
 ```
 
 ### 使用源码安装
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-org/dwrg-cli-manager.git
-cd dwrg-cli-manager
+git clone https://github.com/your-org/identityv-cli-manager.git
+cd identityv-cli-manager
 
 # 安装依赖
 uv sync
@@ -310,28 +310,28 @@ pip install -e .
 
 ```bash
 # 检查版本
-dwrg --version
+identityv --version
 
 # 查看帮助
-dwrg --help
+identityv --help
 ```
 
 ## 配置环境
 
 ### 初始配置
 
-首次运行时，dwrg会自动创建配置文件：
+首次运行时，identityv会自动创建配置文件：
 
 ```bash
 # 运行配置向导
-dwrg config init
+identityv config init
 ```
 
 ### 配置文件位置
 
-- **Windows**: `%USERPROFILE%\.dwrg-cli\config.json`
-- **macOS**: `~/.dwrg-cli/config.json`
-- **Linux**: `~/.dwrg-cli/config.json`
+- **Windows**: `%USERPROFILE%\.identityv_cli_manager-cli\config.json`
+- **macOS**: `~/.identityv_cli_manager-cli/config.json`
+- **Linux**: `~/.identityv_cli_manager-cli/config.json`
 ```
 
 ### 2. 用户手册
@@ -345,26 +345,26 @@ dwrg config init
 
 ```bash
 # 添加官方服账号
-dwrg account add --username your_username --server official --password your_password
+identityv account add --username your_username --server official --password your_password
 
 # 添加B服账号
-dwrg account add --username your_username --server bserver --password your_password
+identityv account add --username your_username --server bserver --password your_password
 ```
 
 ### 管理账号
 
 ```bash
 # 列出所有账号
-dwrg account list
+identityv account list
 
 # 列出特定服务器的账号
-dwrg account list --server official
+identityv account list --server official
 
 # 切换账号
-dwrg account switch --id acc_12345
+identityv account switch --id acc_12345
 
 # 删除账号
-dwrg account remove --id acc_12345
+identityv account remove --id acc_12345
 ```
 
 ## 渠道服管理
@@ -373,23 +373,23 @@ dwrg account remove --id acc_12345
 
 ```bash
 # 列出所有可用渠道服
-dwrg server list
+identityv server list
 
 # 查看当前渠道服
-dwrg server current
+identityv server current
 ```
 
 ### 切换渠道服
 
 ```bash
 # 切换到官方服
-dwrg server switch --server official
+identityv server switch --server official
 
 # 切换到B服
-dwrg server switch --server bserver
+identityv server switch --server bserver
 
 # 强制切换（跳过确认）
-dwrg server switch --server bserver --force
+identityv server switch --server bserver --force
 ```
 
 ## 资源管理
@@ -398,23 +398,23 @@ dwrg server switch --server bserver --force
 
 ```bash
 # 检查游戏文件完整性
-dwrg resource check
+identityv resource check
 
 # 查看资源详细信息
-dwrg resource info
+identityv resource info
 ```
 
 ### 更新游戏
 
 ```bash
 # 更新游戏到最新版本
-dwrg resource update
+identityv resource update
 
 # 更新特定渠道服的游戏
-dwrg resource update --server official
+identityv resource update --server official
 
 # 清理缓存
-dwrg resource clean
+identityv resource clean
 ```
 
 ## 启动游戏
@@ -423,29 +423,29 @@ dwrg resource clean
 
 ```bash
 # 使用当前账号启动
-dwrg launch
+identityv launch
 
 # 使用指定账号启动
-dwrg launch --account acc_12345
+identityv launch --account acc_12345
 
 # 使用指定渠道服启动
-dwrg launch --server official
+identityv launch --server official
 
 # 同时指定账号和渠道服
-dwrg launch --account acc_12345 --server official
+identityv launch --account acc_12345 --server official
 ```
 
 ### 高级启动选项
 
 ```bash
 # 启动前检查
-dwrg launch --check
+identityv launch --check
 
 # 启动诊断模式
-dwrg launch --diagnose
+identityv launch --diagnose
 
 # 启动时跳过更新检查
-dwrg launch --skip-update-check
+identityv launch --skip-update-check
 ```
 
 ## 故障排除
@@ -456,43 +456,43 @@ dwrg launch --skip-update-check
 
 ```bash
 # 检查账号状态
-dwrg account status --id acc_12345
+identityv account status --id acc_12345
 
 # 重新登录账号
-dwrg account login --id acc_12345
+identityv account login --id acc_12345
 ```
 
 #### 问题2: 游戏文件损坏
 
 ```bash
 # 检查文件完整性
-dwrg resource check
+identityv resource check
 
 # 修复游戏文件
-dwrg resource repair
+identityv resource repair
 ```
 
 #### 问题3: 渠道服切换失败
 
 ```bash
 # 检查渠道服状态
-dwrg server info --server official
+identityv server info --server official
 
 # 重新切换渠道服
-dwrg server switch --server official --force
+identityv server switch --server official --force
 ```
 
 ### 获取帮助
 
 ```bash
 # 查看命令帮助
-dwrg help <command>
+identityv help <command>
 
 # 查看详细文档
-dwrg help --all
+identityv help --all
 
 # 联系支持
-dwrg support
+identityv support
 ```
 ```
 
@@ -514,8 +514,8 @@ dwrg support
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-org/dwrg-cli-manager.git
-cd dwrg-cli-manager
+git clone https://github.com/your-org/identityv-cli-manager.git
+cd identityv-cli-manager
 
 # 使用UV设置开发环境
 uv sync --dev
@@ -621,9 +621,9 @@ git push origin feature/account-management
 
 **示例:**
 ```python
-# src/dwrg_manager/main.py
+# src/identityv_cli_manager/main.py
 from typer import Typer
-from dwrg_manager.commands import AccountCommand, ServerCommand
+from identityv_cli_manager.commands import AccountCommand, ServerCommand
 
 app = Typer()
 app.add_typer(AccountCommand.app, name="account")
@@ -648,11 +648,11 @@ if __name__ == "__main__":
 
 **示例:**
 ```python
-# src/dwrg_manager/accounts/manager.py
+# src/identityv_cli_manager/accounts/manager.py
 from typing import List, Optional
-from dwrg_manager.accounts.models import Account
-from dwrg_manager.accounts.storage import AccountStorage
-from dwrg_manager.utils.crypto import CryptoManager
+from identityv_cli_manager.accounts.models import Account
+from identityv_cli_manager.accounts.storage import AccountStorage
+from identityv_cli_manager.utils.crypto import CryptoManager
 
 class AccountManager:
     def __init__(self, config: Config):
@@ -705,10 +705,10 @@ class AccountManager:
 用于创建不同类型的对象。
 
 ```python
-# src/dwrg_manager/factories.py
+# src/identityv_cli_manager/factories.py
 from typing import Type, Dict
-from dwrg_manager.accounts import Account
-from dwrg_manager.servers import Server
+from identityv_cli_manager.accounts import Account
+from identityv_cli_manager.servers import Server
 
 class Factory:
     _creators: Dict[str, Type] = {}
@@ -730,9 +730,9 @@ class Factory:
 用于实现不同的算法。
 
 ```python
-# src/dwrg_manager/resources/strategies.py
+# src/identityv_cli_manager/resources/strategies.py
 from abc import ABC, abstractmethod
-from dwrg_manager.resources.models import ResourceStatus
+from identityv_cli_manager.resources.models import ResourceStatus
 
 class UpdateStrategy(ABC):
     @abstractmethod
@@ -755,7 +755,7 @@ class IncrementalUpdateStrategy(UpdateStrategy):
 用于事件通知。
 
 ```python
-# src/dwrg_manager/observer.py
+# src/identityv_cli_manager/observer.py
 from typing import List, Callable
 from abc import ABC, abstractmethod
 
@@ -784,7 +784,7 @@ class Observable:
 ### 1. 插件系统
 
 ```python
-# src/dwrg_manager/plugins/base.py
+# src/identityv_cli_manager/plugins/base.py
 from abc import ABC, abstractmethod
 from typing import Dict, Any
 
@@ -805,26 +805,26 @@ class Plugin(ABC):
 ### 2. 配置系统
 
 ```python
-# src/dwrg_manager/config/manager.py
+# src/identityv_cli_manager/config/manager.py
 from pydantic import BaseSettings
 from typing import Optional
 
 class Config(BaseSettings):
-    app_name: str = "DWRG CLI Manager"
+    app_name: str = "Identity V CLI Manager"
     version: str = "1.0.0"
     debug: bool = False
     
     # 路径配置
-    config_dir: str = "~/.dwrg-cli"
-    data_dir: str = "~/.dwrg-cli/data"
-    cache_dir: str = "~/.dwrg-cli/cache"
+    config_dir: str = "~/.identityv_cli_manager-cli"
+    data_dir: str = "~/.identityv_cli_manager-cli/data"
+    cache_dir: str = "~/.identityv_cli_manager-cli/cache"
     
     # 网络配置
     max_concurrent_downloads: int = 4
     request_timeout: int = 30
     
     class Config:
-        env_prefix = "DWRG_"
+        env_prefix = "IDV_"
 ```
 ```
 
@@ -852,8 +852,8 @@ uv run python scripts/check_links.py
 """
 import inspect
 from pathlib import Path
-from dwrg_manager.accounts import AccountManager
-from dwrg_manager.servers import ServerManager
+from identityv_cli_manager.accounts import AccountManager
+from identityv_cli_manager.servers import ServerManager
 
 def generate_api_docs():
     """生成API文档"""

@@ -1,8 +1,8 @@
 """
 启动管理单元测试
 
-覆盖 :mod:`dwrg_manager.launcher.models` 的 ``LaunchConfig`` / ``LaunchResult``
-/ ``GameStatus`` 以及 :class:`dwrg_manager.launcher.manager.LauncherManager`
+覆盖 :mod:`identityv_cli_manager.launcher.models` 的 ``LaunchConfig`` / ``LaunchResult``
+/ ``GameStatus`` 以及 :class:`identityv_cli_manager.launcher.manager.LauncherManager`
 的路径解析、命令构造、启动、停止与状态查询。所有 ``subprocess.Popen`` 与
 ``psutil.Process`` 均被替换为测试替身，不会真正启动任何进程。
 """
@@ -16,17 +16,20 @@ import psutil
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
-from dwrg_manager.config import ConfigManager
-from dwrg_manager.exceptions import LaunchError
-from dwrg_manager.launcher import (
+from identityv_cli_manager.config import ConfigManager
+from identityv_cli_manager.exceptions import LaunchError
+from identityv_cli_manager.launcher import (
     GameStatus,
     LaunchConfig,
     LauncherManager,
     LaunchResult,
 )
-from dwrg_manager.launcher import manager as launcher_manager_module
-from dwrg_manager.launcher.manager import MIN_FREE_BYTES, default_game_candidates
-from dwrg_manager.utils.system import SystemManager
+from identityv_cli_manager.launcher import manager as launcher_manager_module
+from identityv_cli_manager.launcher.manager import (
+    MIN_FREE_BYTES,
+    default_game_candidates,
+)
+from identityv_cli_manager.utils.system import SystemManager
 
 
 class _FakeProcess:
@@ -216,9 +219,9 @@ class TestCommandBuilding:
 
         env = launcher._build_environment()
 
-        assert env["DWRG_LAUNCHED"] == "1"
-        assert env["DWRG_ACCOUNT"] == "acc-1"
-        assert env["DWRG_SERVER"] == "official"
+        assert env["IDV_LAUNCHED"] == "1"
+        assert env["IDV_ACCOUNT"] == "acc-1"
+        assert env["IDV_SERVER"] == "official"
 
 
 @pytest.mark.unit
@@ -264,7 +267,7 @@ class TestLaunch:
 
         assert result.success is False
         assert "游戏可执行文件不存在" in (result.error_message or "")
-        assert "DWRG_GAME_PATH" in (result.error_message or "")
+        assert "IDV_GAME_PATH" in (result.error_message or "")
 
     def test_launch_returns_failure_on_launch_error(
         self, launcher: LauncherManager, config_manager: ConfigManager

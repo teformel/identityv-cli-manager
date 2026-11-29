@@ -1,5 +1,5 @@
 ---
-name: vibe-coding-dwrg-cli
+name: vibe-coding-identityv-cli
 description: 第五人格命令行管理器的vibe coding规范，确保代码质量和一致性
 metadata:
   node_type: memory
@@ -43,7 +43,7 @@ Vibe Coding 是一种注重代码可读性、可维护性和团队协作的编�
 ```python
 # 包级目录结构必须清晰
 src/
-└── dwrg_manager/
+└── identityv_cli_manager/
     ├── __init__.py          # 包初始化，版本信息
     ├── main.py             # CLI入口点
     ├── config/             # 配置管理模块
@@ -65,8 +65,8 @@ src/
 """
 
 __version__ = "1.0.0"
-__author__ = "DWRG CLI Team"
-__email__ = "contact@dwrg-cli.com"
+__author__ = "IDV CLI Team"
+__email__ = "contact@identityv-cli.com"
 
 # 导出公共API
 from .main import app
@@ -178,19 +178,19 @@ async def process_accounts_batch(
 ```python
 from typing import NoReturn
 
-class DWRGError(Exception):
+class IDVError(Exception):
     """基础异常类"""
     pass
 
-class AccountError(DWRGError):
+class AccountError(IDVError):
     """账号相关异常"""
     pass
 
-class ServerError(DWRGError):
+class ServerError(IDVError):
     """渠道服相关异常"""
     pass
 
-class ResourceError(DWRGError):
+class ResourceError(IDVError):
     """资源相关异常"""
     pass
 
@@ -230,7 +230,7 @@ logger.add(
 )
 
 logger.add(
-    "logs/dwrg_{time:YYYY-MM-DD}.log",
+    "logs/identityv_{time:YYYY-MM-DD}.log",
     rotation="1 day",
     retention="30 days",
     level="DEBUG",
@@ -253,14 +253,14 @@ class Settings(BaseSettings):
     """应用配置"""
     
     # 基础配置
-    app_name: str = "DWRG CLI Manager"
+    app_name: str = "Identity V CLI Manager"
     version: str = "1.0.0"
     debug: bool = False
     
     # 路径配置
-    config_dir: str = Field(default="~/.dwrg-cli", env="DWRG_CONFIG_DIR")
-    data_dir: str = Field(default="~/.dwrg-cli/data", env="DWRG_DATA_DIR")
-    cache_dir: str = Field(default="~/.dwrg-cli/cache", env="DWRG_CACHE_DIR")
+    config_dir: str = Field(default="~/.identityv_cli_manager-cli", env="IDV_CONFIG_DIR")
+    data_dir: str = Field(default="~/.identityv_cli_manager-cli/data", env="IDV_DATA_DIR")
+    cache_dir: str = Field(default="~/.identityv_cli_manager-cli/cache", env="IDV_CACHE_DIR")
     
     # 网络配置
     max_concurrent_downloads: int = Field(default=4, ge=1, le=10)
@@ -273,7 +273,7 @@ class Settings(BaseSettings):
     
     class Config:
         env_file = ".env"
-        env_prefix = "DWRG_"
+        env_prefix = "IDV_"
         
     @property
     def log_dir(self) -> str:
@@ -291,10 +291,10 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dwrg-cli-manager"
+name = "identityv-cli-manager"
 version = "1.0.0"
 description = "第五人格命令行管理器"
-authors = [{name = "DWRG CLI Team", email = "contact@dwrg-cli.com"}]
+authors = [{name = "IDV CLI Team", email = "contact@identityv-cli.com"}]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.10"
@@ -331,7 +331,7 @@ dev = [
 ]
 
 [project.scripts]
-dwrg-cli = "dwrg_manager.main:app"
+identityv-cli = "identityv_cli_manager.main:app"
 
 [tool.ruff]
 line-length = 88
@@ -373,7 +373,7 @@ python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = [
-    "--cov=dwrg_manager",
+    "--cov=identityv_cli_manager",
     "--cov-report=html",
     "--cov-report=term-missing",
     "--cov-fail-under=80",

@@ -1,5 +1,5 @@
 ---
-name: internationalization-standards-dwrg
+name: internationalization-standards-identityv
 description: 第五人格命令行管理器的国际化标准和规范
 metadata:
   type: project
@@ -52,7 +52,7 @@ metadata:
 ### 1. 消息国际化规范
 
 ```python
-# src/dwrg_manager/i18n/translator.py
+# src/identityv_cli_manager/i18n/translator.py
 import os
 import json
 from typing import Dict, Any, Optional, List
@@ -310,7 +310,7 @@ def get_language() -> Language:
       "add": {
         "name": "添加账号",
         "description": "添加新的游戏账号",
-        "usage": "dwrg account add --username <用户名> --server <渠道服> --password <密码>",
+        "usage": "identityv account add --username <用户名> --server <渠道服> --password <密码>",
         "success": "账号添加成功",
         "error": "账号添加失败: {error}",
         "invalid_username": "用户名无效，长度必须在3-20字符之间",
@@ -320,7 +320,7 @@ def get_language() -> Language:
       "list": {
         "name": "列出账号",
         "description": "列出所有账号",
-        "usage": "dwrg account list [--server <渠道服>]",
+        "usage": "identityv account list [--server <渠道服>]",
         "title": "账号列表",
         "no_accounts": "暂无账号",
         "account_info": "账号: {username} | 渠道服: {server} | 最后登录: {last_login}"
@@ -328,7 +328,7 @@ def get_language() -> Language:
       "switch": {
         "name": "切换账号",
         "description": "切换当前活动账号",
-        "usage": "dwrg account switch <账号ID>",
+        "usage": "identityv account switch <账号ID>",
         "success": "账号切换成功",
         "error": "账号切换失败: {error}",
         "account_not_found": "账号不存在"
@@ -336,7 +336,7 @@ def get_language() -> Language:
       "remove": {
         "name": "删除账号",
         "description": "删除指定账号",
-        "usage": "dwrg account remove <账号ID>",
+        "usage": "identityv account remove <账号ID>",
         "success": "账号删除成功",
         "error": "账号删除失败: {error}",
         "confirm": "确定要删除账号 {username} 吗？(y/N)"
@@ -347,7 +347,7 @@ def get_language() -> Language:
       "list": {
         "name": "列出渠道服",
         "description": "列出所有可用渠道服",
-        "usage": "dwrg server list",
+        "usage": "identityv server list",
         "title": "渠道服列表",
         "no_servers": "暂无渠道服",
         "server_info": "渠道服: {name} | 状态: {status} | 版本: {version}"
@@ -355,7 +355,7 @@ def get_language() -> Language:
       "switch": {
         "name": "切换渠道服",
         "description": "切换当前渠道服",
-        "usage": "dwrg server switch <渠道服名称>",
+        "usage": "identityv server switch <渠道服名称>",
         "success": "渠道服切换成功",
         "error": "渠道服切换失败: {error}",
         "server_not_found": "渠道服不存在",
@@ -364,7 +364,7 @@ def get_language() -> Language:
       "info": {
         "name": "渠道服信息",
         "description": "显示渠道服详细信息",
-        "usage": "dwrg server info <渠道服名称>",
+        "usage": "identityv server info <渠道服名称>",
         "title": "渠道服信息",
         "server_details": "名称: {name}\n显示名称: {display_name}\n地址: {endpoint}\n版本: {version}\n状态: {status}"
       }
@@ -374,19 +374,19 @@ def get_language() -> Language:
       "check": {
         "name": "检查资源",
         "description": "检查游戏文件完整性",
-        "usage": "dwrg resource check",
+        "usage": "identityv resource check",
         "title": "资源检查结果",
         "status": "状态: {status}",
         "files_checked": "已检查文件: {count}",
         "files_corrupted": "损坏文件: {count}",
         "files_missing": "缺失文件: {count}",
         "no_issues": "未发现问题",
-        "issues_found": "发现问题，请使用 'dwrg resource repair' 修复"
+        "issues_found": "发现问题，请使用 'identityv resource repair' 修复"
       },
       "update": {
         "name": "更新资源",
         "description": "更新游戏资源",
-        "usage": "dwrg resource update [--server <渠道服>]",
+        "usage": "identityv resource update [--server <渠道服>]",
         "title": "资源更新",
         "checking": "检查更新...",
         "downloading": "下载更新...",
@@ -397,7 +397,7 @@ def get_language() -> Language:
       "repair": {
         "name": "修复资源",
         "description": "修复游戏文件",
-        "usage": "dwrg resource repair",
+        "usage": "identityv resource repair",
         "title": "资源修复",
         "repairing": "修复文件...",
         "complete": "修复完成",
@@ -439,7 +439,7 @@ def get_language() -> Language:
       "add": {
         "name": "Add Account",
         "description": "Add a new game account",
-        "usage": "dwrg account add --username <username> --server <server> --password <password>",
+        "usage": "identityv account add --username <username> --server <server> --password <password>",
         "success": "Account added successfully",
         "error": "Failed to add account: {error}",
         "invalid_username": "Invalid username, must be 3-20 characters",
@@ -449,7 +449,7 @@ def get_language() -> Language:
       "list": {
         "name": "List Accounts",
         "description": "List all accounts",
-        "usage": "dwrg account list [--server <server>]",
+        "usage": "identityv account list [--server <server>]",
         "title": "Account List",
         "no_accounts": "No accounts found",
         "account_info": "Account: {username} | Server: {server} | Last Login: {last_login}"
@@ -457,7 +457,7 @@ def get_language() -> Language:
       "switch": {
         "name": "Switch Account",
         "description": "Switch current active account",
-        "usage": "dwrg account switch <account_id>",
+        "usage": "identityv account switch <account_id>",
         "success": "Account switched successfully",
         "error": "Failed to switch account: {error}",
         "account_not_found": "Account not found"
@@ -465,7 +465,7 @@ def get_language() -> Language:
       "remove": {
         "name": "Remove Account",
         "description": "Remove specified account",
-        "usage": "dwrg account remove <account_id>",
+        "usage": "identityv account remove <account_id>",
         "success": "Account removed successfully",
         "error": "Failed to remove account: {error}",
         "confirm": "Are you sure you want to remove account {username}? (y/N)"
@@ -476,7 +476,7 @@ def get_language() -> Language:
       "list": {
         "name": "List Servers",
         "description": "List all available servers",
-        "usage": "dwrg server list",
+        "usage": "identityv server list",
         "title": "Server List",
         "no_servers": "No servers found",
         "server_info": "Server: {name} | Status: {status} | Version: {version}"
@@ -484,7 +484,7 @@ def get_language() -> Language:
       "switch": {
         "name": "Switch Server",
         "description": "Switch current server",
-        "usage": "dwrg server switch <server_name>",
+        "usage": "identityv server switch <server_name>",
         "success": "Server switched successfully",
         "error": "Failed to switch server: {error}",
         "server_not_found": "Server not found",
@@ -493,7 +493,7 @@ def get_language() -> Language:
       "info": {
         "name": "Server Info",
         "description": "Show detailed server information",
-        "usage": "dwrg server info <server_name>",
+        "usage": "identityv server info <server_name>",
         "title": "Server Information",
         "server_details": "Name: {name}\nDisplay Name: {display_name}\nEndpoint: {endpoint}\nVersion: {version}\nStatus: {status}"
       }
@@ -503,19 +503,19 @@ def get_language() -> Language:
       "check": {
         "name": "Check Resources",
         "description": "Check game file integrity",
-        "usage": "dwrg resource check",
+        "usage": "identityv resource check",
         "title": "Resource Check Results",
         "status": "Status: {status}",
         "files_checked": "Files Checked: {count}",
         "files_corrupted": "Corrupted Files: {count}",
         "files_missing": "Missing Files: {count}",
         "no_issues": "No issues found",
-        "issues_found": "Issues found, please use 'dwrg resource repair' to fix"
+        "issues_found": "Issues found, please use 'identityv resource repair' to fix"
       },
       "update": {
         "name": "Update Resources",
         "description": "Update game resources",
-        "usage": "dwrg resource update [--server <server>]",
+        "usage": "identityv resource update [--server <server>]",
         "title": "Resource Update",
         "checking": "Checking for updates...",
         "downloading": "Downloading updates...",
@@ -526,7 +526,7 @@ def get_language() -> Language:
       "repair": {
         "name": "Repair Resources",
         "description": "Repair game files",
-        "usage": "dwrg resource repair",
+        "usage": "identityv resource repair",
         "title": "Resource Repair",
         "repairing": "Repairing files...",
         "complete": "Repair completed",
@@ -557,10 +557,10 @@ def get_language() -> Language:
 ### 3. 日期时间国际化
 
 ```python
-# src/dwrg_manager/i18n/datetime_utils.py
+# src/identityv_cli_manager/i18n/datetime_utils.py
 import datetime
 from typing import Optional, Union
-from dwrg_manager.i18n.translator import translator, Language
+from identityv_cli_manager.i18n.translator import translator, Language
 
 class DateTimeFormatter:
     """日期时间格式化器"""
@@ -745,10 +745,10 @@ datetime_formatter = DateTimeFormatter()
 ### 4. 数字和货币国际化
 
 ```python
-# src/dwrg_manager/i18n/number_utils.py
+# src/identityv_cli_manager/i18n/number_utils.py
 import locale
 from typing import Union, Optional
-from dwrg_manager.i18n.translator import translator, Language
+from identityv_cli_manager.i18n.translator import translator, Language
 
 class NumberFormatter:
     """数字格式化器"""
@@ -946,7 +946,7 @@ number_formatter = NumberFormatter()
 # tests/i18n/test_translator.py
 import pytest
 from pathlib import Path
-from dwrg_manager.i18n.translator import Translator, Language, _
+from identityv_cli_manager.i18n.translator import Translator, Language, _
 
 class TestTranslator:
     """翻译器测试"""
@@ -1032,7 +1032,7 @@ class TestTranslator:
 # tests/i18n/test_datetime.py
 import pytest
 import datetime
-from dwrg_manager.i18n.datetime_utils import datetime_formatter
+from identityv_cli_manager.i18n.datetime_utils import datetime_formatter
 
 class TestDateTimeFormatter:
     """日期时间格式化器测试"""
@@ -1046,7 +1046,7 @@ class TestDateTimeFormatter:
     def test_chinese_date_formatting(self):
         """测试中文日期格式化"""
         # 设置中文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.ZH_CN)
         
         # 短格式
@@ -1065,7 +1065,7 @@ class TestDateTimeFormatter:
     def test_english_date_formatting(self):
         """测试英文日期格式化"""
         # 设置英文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.EN_US)
         
         # 短格式
@@ -1080,7 +1080,7 @@ class TestDateTimeFormatter:
     def test_time_formatting(self):
         """测试时间格式化"""
         # 设置中文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.ZH_CN)
         
         # 短格式
@@ -1094,7 +1094,7 @@ class TestDateTimeFormatter:
     def test_datetime_formatting(self):
         """测试日期时间格式化"""
         # 设置英文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.EN_US)
         
         result = datetime_formatter.format_datetime(self.test_datetime, "medium")
@@ -1105,7 +1105,7 @@ class TestDateTimeFormatter:
     def test_relative_time_formatting(self):
         """测试相对时间格式化"""
         # 设置中文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.ZH_CN)
         
         # 创建一个相对时间
@@ -1126,7 +1126,7 @@ class TestDateTimeFormatter:
 ```python
 # tests/i18n/test_numbers.py
 import pytest
-from dwrg_manager.i18n.number_utils import number_formatter
+from identityv_cli_manager.i18n.number_utils import number_formatter
 
 class TestNumberFormatter:
     """数字格式化器测试"""
@@ -1138,7 +1138,7 @@ class TestNumberFormatter:
     def test_chinese_number_formatting(self):
         """测试中文数字格式化"""
         # 设置中文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.ZH_CN)
         
         # 整数格式化
@@ -1164,7 +1164,7 @@ class TestNumberFormatter:
     def test_english_number_formatting(self):
         """测试英文数字格式化"""
         # 设置英文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.EN_US)
         
         # 整数格式化
@@ -1182,7 +1182,7 @@ class TestNumberFormatter:
     def test_number_parsing(self):
         """测试数字解析"""
         # 设置中文
-        from dwrg_manager.i18n.translator import set_language, Language
+        from identityv_cli_manager.i18n.translator import set_language, Language
         set_language(Language.ZH_CN)
         
         # 解析整数

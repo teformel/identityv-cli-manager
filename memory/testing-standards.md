@@ -1,5 +1,5 @@
 ---
-name: testing-standards-dwrg
+name: testing-standards-identityv
 description: 第五人格命令行管理器的测试标准和规范
 metadata:
   node_type: memory
@@ -59,9 +59,9 @@ import tempfile
 import shutil
 from pathlib import Path
 from typing import Generator
-from dwrg_manager.config import Settings
-from dwrg_manager.accounts import AccountManager
-from dwrg_manager.servers import ServerManager
+from identityv_cli_manager.config import Settings
+from identityv_cli_manager.accounts import AccountManager
+from identityv_cli_manager.servers import ServerManager
 
 @pytest.fixture(scope="session")
 def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
@@ -131,8 +131,8 @@ def test_account_creation():  # 缺少测试场景
 
 ```python
 import pytest
-from dwrg_manager.accounts import Account, AccountError
-from dwrg_manager.utils.crypto import encrypt_data, decrypt_data
+from identityv_cli_manager.accounts import Account, AccountError
+from identityv_cli_manager.utils.crypto import encrypt_data, decrypt_data
 
 class TestAccountManagement:
     """账号管理测试类"""
@@ -239,7 +239,7 @@ async def test_async_timeout_handling():
 ```python
 import pytest
 from typer.testing import CliRunner
-from dwrg_manager.main import app
+from identityv_cli_manager.main import app
 
 class TestCLICommands:
     """CLI命令集成测试"""
@@ -264,7 +264,7 @@ class TestCLICommands:
         
         # Assert
         assert result.exit_code == 0
-        assert "Usage: dwrg [OPTIONS] COMMAND [ARGS]..." in result.stdout
+        assert "Usage: identityv [OPTIONS] COMMAND [ARGS]..." in result.stdout
     
     def test_account_add_command(self):
         """测试添加账号命令"""
@@ -355,7 +355,7 @@ async def test_resource_update_workflow():
 import pytest
 import asyncio
 import time
-from dwrg_manager.resources import DownloadManager
+from identityv_cli_manager.resources import DownloadManager
 
 class TestPerformance:
     """性能测试类"""
@@ -451,8 +451,8 @@ class TestPerformance:
 # tests/factories.py
 import factory
 from datetime import datetime
-from dwrg_manager.accounts import Account
-from dwrg_manager.servers import Server
+from identityv_cli_manager.accounts import Account
+from identityv_cli_manager.servers import Server
 
 class ServerFactory(factory.Factory):
     """渠道服数据工厂"""
@@ -485,7 +485,7 @@ class AccountFactory(factory.Factory):
 [tool.pytest.ini_options]
 # 测试覆盖率要求
 addopts = [
-    "--cov=dwrg_manager",
+    "--cov=identityv_cli_manager",
     "--cov-report=html:htmlcov",
     "--cov-report=term-missing",
     "--cov-report=xml",
@@ -514,7 +514,7 @@ def analyze_test_coverage():
     cov.start()
     
     # 运行测试
-    subprocess.run(["pytest", "--cov=dwrg_manager"], check=True)
+    subprocess.run(["pytest", "--cov=identityv_cli_manager"], check=True)
     
     cov.stop()
     cov.save()

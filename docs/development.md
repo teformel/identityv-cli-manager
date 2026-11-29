@@ -15,8 +15,8 @@
 ### 2. 初始化
 
 ```bash
-git clone https://github.com/dwrg-team/dwrg-cli-manager.git
-cd dwrg-cli-manager
+git clone https://github.com/dwrg-team/identityv-cli-manager.git
+cd identityv-cli-manager
 
 # 方式一：uv
 uv sync
@@ -33,12 +33,12 @@ pip install -e ".[dev]"
 ## 二、目录结构
 
 ```text
-dwrg-cli-manager/
-├── src/dwrg_manager/
+identityv-cli-manager/
+├── src/identityv_cli_manager/
 │   ├── __init__.py          # 版本与作者元数据、get_app()
 │   ├── main.py              # 控制台脚本入口
 │   ├── cli.py               # Typer 应用与全部命令（唯一定义处）
-│   ├── exceptions.py        # DWRGError 体系
+│   ├── exceptions.py        # IDVError 体系
 │   ├── config/              # models.py（唯一数据模型）、manager.py
 │   ├── accounts/            # manager.py、models.py
 │   ├── servers/             # manager.py、models.py、detection.py
@@ -152,10 +152,10 @@ git push origin feature/account-management
 
 ### 1.（可选）在业务层补充能力
 
-优先把业务逻辑放进对应的 `Manager`，并抛出 `DWRGError` 子类：
+优先把业务逻辑放进对应的 `Manager`，并抛出 `IDVError` 子类：
 
 ```python
-# src/dwrg_manager/accounts/manager.py
+# src/identityv_cli_manager/accounts/manager.py
 def count_accounts(self, server: str | None = None) -> int:
     """统计账号数量。
 
@@ -217,7 +217,7 @@ def account_count(
 # tests/test_accounts.py
 from typer.testing import CliRunner
 
-from dwrg_manager.cli import app
+from identityv_cli_manager.cli import app
 
 runner = CliRunner()
 
@@ -230,4 +230,4 @@ def test_account_count_json(tmp_path):
     assert result.exit_code == 0
 ```
 
-测试应通过 `--config` / `tmp_path` 指向临时配置文件，避免污染真实 `~/.config/dwrg/config.yaml`；异步逻辑可通过注入假 `transport` / `session_factory` 避开真实网络。
+测试应通过 `--config` / `tmp_path` 指向临时配置文件，避免污染真实 `~/.config/identityv/config.yaml`；异步逻辑可通过注入假 `transport` / `session_factory` 避开真实网络。

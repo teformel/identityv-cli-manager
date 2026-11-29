@@ -47,7 +47,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
         # 说明：这里用 -e（editable）而不是普通安装，因为 pytest 配置里是
-        # --cov=src，需要让 dwrg_manager 从源码目录 src/ 被导入，
+        # --cov=src，需要让 identityv_cli_manager 从源码目录 src/ 被导入，
         # 否则覆盖率无法映射到源文件。
 
       # ---- 质量检查仅在 Linux 上执行 --------------------------------------

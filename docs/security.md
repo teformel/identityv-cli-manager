@@ -1,6 +1,6 @@
 # 安全
 
-本项目把加密与校验能力收敛在 `dwrg_manager.security` 包中。本页说明密钥管理、密码哈希、加密与哈希的分工、输入校验规则与威胁模型。
+本项目把加密与校验能力收敛在 `identityv_cli_manager.security` 包中。本页说明密钥管理、密码哈希、加密与哈希的分工、输入校验规则与威胁模型。
 
 ## 一、加密与密钥管理（`security.crypto`）
 
@@ -19,8 +19,8 @@
 | 优先级 | 来源 | 说明 |
 |--------|------|------|
 | 1 | 构造函数 `key` 参数 | 显式传入优先 |
-| 2 | 环境变量 `DWRG_ENCRYPTION_KEY` | 合法 Fernet 密钥直接使用；否则视为口令做 PBKDF2 派生 |
-| 3 | 密钥文件 | 默认 `~/.dwrg/keyfile`，可被 `DWRG_KEY_FILE` 或 `key_file` 参数覆盖 |
+| 2 | 环境变量 `IDV_ENCRYPTION_KEY` | 合法 Fernet 密钥直接使用；否则视为口令做 PBKDF2 派生 |
+| 3 | 密钥文件 | 默认 `~/.identityv_cli_manager/keyfile`，可被 `IDV_KEY_FILE` 或 `key_file` 参数覆盖 |
 | 4 | 自动生成 | 生成新 Fernet 密钥并以权限 `0600` 写入密钥文件 |
 
 判断逻辑：先尝试 `Fernet(candidate)`；若非法，则用固定的 `_PASSPHRASE_SALT` 与 100 000 次 PBKDF2 把口令派生为 32 字节密钥。
@@ -126,7 +126,7 @@ if resolved != base_resolved and base_resolved not in resolved.parents:
 | 威胁 | 影响 | 缓解措施 |
 |------|------|----------|
 | 配置文件泄露 | 账号密码被读取 | 密码只存 Fernet 密文 + PBKDF2 哈希，不存明文 |
-| 密钥文件被读取 | 可解密 `encrypted_password` | 密钥文件权限 `0600`，默认不在仓库内；可改用 `DWRG_ENCRYPTION_KEY` 由外部注入 |
+| 密钥文件被读取 | 可解密 `encrypted_password` | 密钥文件权限 `0600`，默认不在仓库内；可改用 `IDV_ENCRYPTION_KEY` 由外部注入 |
 | 密钥丢失 / 变更 | 旧密文无法解密 | 密钥落盘复用；解密失败时给出明确提示，不静默失败 |
 | 密文被篡改 | 解密出错误数据 | Fernet 自带 HMAC 完整性校验，篡改触发 `InvalidToken` → `SecurityError` |
 | 时序侧信道 | 通过响应时间推断账号 / 密码正确性 | `hmac.compare_digest` 恒定时间比较；认证失败统一返回同一结果 |
@@ -138,8 +138,8 @@ if resolved != base_resolved and base_resolved not in resolved.parents:
 
 ## 六、使用建议
 
-1. 保持 `~/.dwrg/keyfile` 的权限为 `0600`，不要放入版本控制；
-2. 在 CI 或多机场景，用 `DWRG_ENCRYPTION_KEY` 或 `DWRG_KEY_FILE` 显式注入密钥；
+1. 保持 `~/.identityv_cli_manager/keyfile` 的权限为 `0600`，不要放入版本控制；
+2. 在 CI 或多机场景，用 `IDV_ENCRYPTION_KEY` 或 `IDV_KEY_FILE` 显式注入密钥；
 3. 若怀疑密钥泄露，使用 `CryptoManager.rotate()` 轮换后迁移数据（旧密文将失效）；
-4. `dwrg config export` 导出的配置**包含密文**，请按敏感文件对待；
+4. `identityv config export` 导出的配置**包含密文**，请按敏感文件对待；
 5. 只从可信来源获取插件。

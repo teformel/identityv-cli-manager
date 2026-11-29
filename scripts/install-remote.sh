@@ -4,17 +4,17 @@
 # 行为：
 #   1. 把仓库同步到目标目录（优先 rsync，找不到则退回 cp -R）
 #   2. 在目标目录创建 .venv 虚拟环境并安装项目
-#   3. 生成 systemd user unit 模板（deploy/dwrg.service）
+#   3. 生成 systemd user unit 模板（deploy/identityv.service）
 #   4. 打印后续启用步骤
 #
-# 说明：dwrg 是面向用户的「交互式 CLI」，本身不应该作为常驻服务运行。
+# 说明：identityv 是面向用户的「交互式 CLI」，本身不应该作为常驻服务运行。
 #       因此生成的 unit 只给出 Type=oneshot 的一次性任务示例（例如定时做
 #       资源校验 / 更新），并在其中用注释标明用途，请按需修改。
 #
 # 用法：
-#   sh scripts/install-remote.sh                       # 源=仓库根，目标=$HOME/.local/share/dwrg-cli
-#   sh scripts/install-remote.sh /path/to/repo /opt/dwrg
-#   DEST_DIR=/srv/dwrg sh scripts/install-remote.sh
+#   sh scripts/install-remote.sh                       # 源=仓库根，目标=$HOME/.local/share/identityv-cli
+#   sh scripts/install-remote.sh /path/to/repo /opt/identityv
+#   DEST_DIR=/srv/identityv sh scripts/install-remote.sh
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
@@ -22,7 +22,7 @@ DEFAULT_SRC=$(CDPATH= cd "$SCRIPT_DIR/.." && pwd)
 
 SRC_DIR=${1:-${SRC_DIR:-$DEFAULT_SRC}}
 # set -u 下 $HOME 可能未定义，因此给出回退值
-DEST_DIR=${2:-${DEST_DIR:-${HOME:-/root}/.local/share/dwrg-cli}}
+DEST_DIR=${2:-${DEST_DIR:-${HOME:-/root}/.local/share/identityv-cli}}
 
 echo "源目录：${SRC_DIR}"
 echo "目标目录：${DEST_DIR}"
@@ -75,14 +75,14 @@ echo "升级 pip 并安装项目"
 # ---- 3. 生成 systemd user unit 模板 ---------------------------------------
 DEPLOY_DIR="${DEST_DIR}/deploy"
 mkdir -p "$DEPLOY_DIR"
-UNIT_FILE="${DEPLOY_DIR}/dwrg.service"
+UNIT_FILE="${DEPLOY_DIR}/identityv.service"
 
 cat > "$UNIT_FILE" <<EOF
-# DWRG CLI —— systemd user unit 模板（示例）
+# IDV CLI —— systemd user unit 模板（示例）
 #
 # 用途说明：
-#   dwrg 是交互式命令行工具，正常使用方式是登录后在终端里直接执行，
-#   例如：${VENV_DIR}/bin/dwrg --help
+#   identityv 是交互式命令行工具，正常使用方式是登录后在终端里直接执行，
+#   例如：${VENV_DIR}/bin/identityv --help
 #   它不是一个常驻后台进程，所以这里用 Type=oneshot 描述「跑一次就退出」的
 #   一次性任务（比如定时校验/更新客户端资源），而不是长期运行的服务。
 #
@@ -91,17 +91,17 @@ cat > "$UNIT_FILE" <<EOF
 #
 # 安装为用户级 unit：
 #   mkdir -p ~/.config/systemd/user
-#   cp ${UNIT_FILE} ~/.config/systemd/user/dwrg.service
+#   cp ${UNIT_FILE} ~/.config/systemd/user/identityv.service
 #   systemctl --user daemon-reload
-#   systemctl --user start dwrg.service        # 手动触发一次
-#   systemctl --user status dwrg.service
+#   systemctl --user start identityv.service        # 手动触发一次
+#   systemctl --user status identityv.service
 # 若希望开机自启（oneshot 场景通常不需要）：
-#   systemctl --user enable dwrg.service
+#   systemctl --user enable identityv.service
 # 注意：user manager 需在登录会话中存在；服务器上可执行
 #   loginctl enable-linger \$USER
 
 [Unit]
-Description=DWRG CLI 一次性任务（示例）
+Description=IDV CLI 一次性任务（示例）
 Documentation=file://${DEST_DIR}/README.md
 After=network-online.target
 Wants=network-online.target
@@ -112,10 +112,10 @@ Type=oneshot
 RemainAfterExit=no
 WorkingDirectory=${DEST_DIR}
 # 示例命令：仅打印帮助，请替换为你的真实子命令，例如 resource check
-ExecStart=${VENV_DIR}/bin/dwrg --help
+ExecStart=${VENV_DIR}/bin/identityv --help
 # 如需日志落盘，可放开下面两行
-# StandardOutput=append:${DEST_DIR}/dwrg.log
-# StandardError=append:${DEST_DIR}/dwrg.log
+# StandardOutput=append:${DEST_DIR}/identityv.log
+# StandardError=append:${DEST_DIR}/identityv.log
 
 [Install]
 WantedBy=default.target
@@ -126,13 +126,13 @@ echo "已生成 systemd unit 模板：${UNIT_FILE}"
 # ---- 4. 打印后续步骤 -------------------------------------------------------
 echo ""
 echo "安装完成 ✅"
-echo "可执行文件：${VENV_DIR}/bin/dwrg"
+echo "可执行文件：${VENV_DIR}/bin/identityv"
 echo ""
 echo "下一步："
-echo "  1) 试运行：${VENV_DIR}/bin/dwrg --help"
+echo "  1) 试运行：${VENV_DIR}/bin/identityv --help"
 echo "  2) 部署 unit："
 echo "       mkdir -p ~/.config/systemd/user"
-echo "       cp ${UNIT_FILE} ~/.config/systemd/user/dwrg.service"
+echo "       cp ${UNIT_FILE} ~/.config/systemd/user/identityv.service"
 echo "       systemctl --user daemon-reload"
-echo "       systemctl --user start dwrg.service"
+echo "       systemctl --user start identityv.service"
 echo "  3) 按需编辑 unit 中的 ExecStart（把 --help 换成真实的子命令）"

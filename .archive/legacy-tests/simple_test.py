@@ -12,8 +12,8 @@ def test_config():
     print("测试配置模块...")
 
     # 直接导入配置模块
-    from dwrg_manager.config.manager import ConfigManager
-    from dwrg_manager.config.models import AccountConfig, ServerConfig
+    from identityv_cli_manager.config.manager import ConfigManager
+    from identityv_cli_manager.config.models import AccountConfig, ServerConfig
 
     # 测试配置模型
     server = ServerConfig(
@@ -44,7 +44,7 @@ def test_crypto():
     """测试加密模块"""
     print("测试加密模块...")
 
-    from dwrg_manager.utils.crypto import decrypt_data, encrypt_data
+    from identityv_cli_manager.utils.crypto import decrypt_data, encrypt_data
 
     original_data = "test_password"
 
@@ -63,7 +63,7 @@ def test_system():
     """测试系统模块"""
     print("测试系统模块...")
 
-    from dwrg_manager.utils.system import SystemManager
+    from identityv_cli_manager.utils.system import SystemManager
 
     system_manager = SystemManager()
 

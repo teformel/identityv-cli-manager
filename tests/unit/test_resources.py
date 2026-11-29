@@ -1,7 +1,7 @@
 """资源管理模块单元测试。
 
 所有测试均使用 ``tmp_path`` 与注入的假传输层 / 假 aiohttp 会话，
-**不访问真实网络**，也不会触碰真实 ``~/.dwrg``。
+**不访问真实网络**，也不会触碰真实 ``~/.identityv_cli_manager``。
 """
 
 import asyncio
@@ -12,17 +12,17 @@ from pathlib import Path
 
 import pytest
 
-from dwrg_manager.config.manager import ConfigManager
-from dwrg_manager.resources.downloader import Downloader
-from dwrg_manager.resources.manager import ResourceManager
-from dwrg_manager.resources.models import (
+from identityv_cli_manager.config.manager import ConfigManager
+from identityv_cli_manager.resources.downloader import Downloader
+from identityv_cli_manager.resources.manager import ResourceManager
+from identityv_cli_manager.resources.models import (
     DownloadTask,
     ResourceFile,
     ResourceManifest,
     ResourceServer,
 )
-from dwrg_manager.resources.patcher import Patcher
-from dwrg_manager.resources.validator import Validator
+from identityv_cli_manager.resources.patcher import Patcher
+from identityv_cli_manager.resources.validator import Validator
 
 
 # --------------------------------------------------------------------------- #

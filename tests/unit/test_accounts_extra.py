@@ -1,13 +1,13 @@
 """
 账号扩展能力单元测试
 
-覆盖 :mod:`dwrg_manager.accounts.session`（登录态读写与权限）、
-:mod:`dwrg_manager.accounts.transfer`（加密导出 / 导入往返与损坏文件）、
-:mod:`dwrg_manager.accounts.gacha`（日志解析与加密提示）以及
+覆盖 :mod:`identityv_cli_manager.accounts.session`（登录态读写与权限）、
+:mod:`identityv_cli_manager.accounts.transfer`（加密导出 / 导入往返与损坏文件）、
+:mod:`identityv_cli_manager.accounts.gacha`（日志解析与加密提示）以及
 ``account export`` / ``account import`` / ``gacha`` CLI 命令。
 
 所有路径均由 conftest 的隔离夹具重定向到 ``tmp_path``，测试不会读写
-真实的 ``~/.dwrg`` 与 ``~/.config/dwrg``。
+真实的 ``~/.identityv_cli_manager`` 与 ``~/.config/identityv``。
 """
 
 import json
@@ -19,10 +19,14 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from dwrg_manager.accounts import AccountManager, Session
-from dwrg_manager.accounts import gacha as gacha_module
-from dwrg_manager.accounts.gacha import extract_gacha_urls, open_url, scan_gacha_logs
-from dwrg_manager.accounts.session import (
+from identityv_cli_manager.accounts import AccountManager, Session
+from identityv_cli_manager.accounts import gacha as gacha_module
+from identityv_cli_manager.accounts.gacha import (
+    extract_gacha_urls,
+    open_url,
+    scan_gacha_logs,
+)
+from identityv_cli_manager.accounts.session import (
     clear_session,
     default_session_path,
     get_active_session,
@@ -30,8 +34,8 @@ from dwrg_manager.accounts.session import (
     session_env_vars,
     write_session,
 )
-from dwrg_manager.cli import app
-from dwrg_manager.exceptions import AccountError
+from identityv_cli_manager.cli import app
+from identityv_cli_manager.exceptions import AccountError
 
 VALID_ID = "acc-00000001"
 PASSWORD = "secret123"
@@ -77,7 +81,7 @@ class TestSessionModel:
 
     def test_default_session_path_follows_home(self) -> None:
         """默认路径应随 ``HOME`` 重定向到临时目录。"""
-        expected = Path.home() / ".dwrg" / "session.json"
+        expected = Path.home() / ".identityv_cli_manager" / "session.json"
 
         assert default_session_path() == expected
 
@@ -87,9 +91,9 @@ class TestSessionModel:
 
         env = session_env_vars(session)
 
-        assert env["DWRG_ACCOUNT"] == VALID_ID
-        assert env["DWRG_SERVER"] == "official"
-        assert env["DWRG_ACCOUNT_NAME"] == "hero"
+        assert env["IDV_ACCOUNT"] == VALID_ID
+        assert env["IDV_SERVER"] == "official"
+        assert env["IDV_ACCOUNT_NAME"] == "hero"
 
     def test_session_env_vars_without_session_is_empty(self) -> None:
         """未登录时环境变量字典应为空。"""
@@ -168,7 +172,7 @@ class TestSessionPersistence:
         assert not target.exists()
 
     def test_get_active_session_uses_default_path(self) -> None:
-        """``get_active_session`` 默认读取 ``~/.dwrg/session.json``。"""
+        """``get_active_session`` 默认读取 ``~/.identityv_cli_manager/session.json``。"""
         write_session(Session(account_id=VALID_ID))
 
         session = get_active_session()
@@ -278,7 +282,7 @@ class TestExportImport:
     ) -> None:
         """导出应生成单文件且密码不明文落盘。"""
         account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
 
         written = account_manager.export_accounts(target)
 
@@ -287,7 +291,7 @@ class TestExportImport:
         assert PASSWORD not in raw
         assert "hero" not in raw
         envelope = json.loads(raw)
-        assert envelope["magic"] == "dwrg-account-export"
+        assert envelope["magic"] == "identityv-account-export"
         assert envelope["count"] == 1
         assert envelope["payload"]
 
@@ -296,14 +300,14 @@ class TestExportImport:
     ) -> None:
         """没有账号时导出应抛出 :class:`AccountError`。"""
         with pytest.raises(AccountError):
-            account_manager.export_accounts(tmp_path / "backup.dwrg")
+            account_manager.export_accounts(tmp_path / "backup.identityv_cli_manager")
 
     def test_export_then_import_roundtrips(
         self, account_manager: AccountManager, config_manager, tmp_path: Path
     ) -> None:
         """导出后导入到全新配置应还原账号与可解密的密码。"""
         account = account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
 
         fresh = AccountManager(config_manager)
@@ -325,7 +329,7 @@ class TestExportImport:
     ) -> None:
         """ID 冲突时默认跳过。"""
         account = account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
 
         report = account_manager.import_accounts(target)
@@ -339,7 +343,7 @@ class TestExportImport:
     ) -> None:
         """``--force`` 应覆盖已存在的账号。"""
         account = account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
         account_manager.set_password(account.id, "changed99")
 
@@ -353,13 +357,13 @@ class TestExportImport:
     ) -> None:
         """导入不存在的文件应抛出 :class:`AccountError`。"""
         with pytest.raises(AccountError):
-            account_manager.import_accounts(tmp_path / "missing.dwrg")
+            account_manager.import_accounts(tmp_path / "missing.identityv_cli_manager")
 
     def test_import_corrupted_file_raises(
         self, account_manager: AccountManager, tmp_path: Path
     ) -> None:
         """损坏的导出文件应抛出 :class:`AccountError`。"""
-        target = tmp_path / "broken.dwrg"
+        target = tmp_path / "broken.identityv_cli_manager"
         target.write_text("{not json", encoding="utf-8")
 
         with pytest.raises(AccountError):
@@ -368,7 +372,7 @@ class TestExportImport:
     def test_import_file_with_wrong_magic_raises(
         self, account_manager: AccountManager, tmp_path: Path
     ) -> None:
-        """非 dwrg 导出文件应被拒绝。"""
+        """非 identityv 导出文件应被拒绝。"""
         target = tmp_path / "other.json"
         target.write_text(
             json.dumps({"magic": "something-else", "version": 1, "payload": "x"}),
@@ -383,7 +387,7 @@ class TestExportImport:
     ) -> None:
         """载荷被篡改时应因解密失败而报错。"""
         account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
         envelope = json.loads(target.read_text(encoding="utf-8"))
         envelope["payload"] = "AAAA" + envelope["payload"][4:]
@@ -397,7 +401,7 @@ class TestExportImport:
     ) -> None:
         """导出材料中的渠道服不存在时应报错。"""
         account_manager.create_account("hero", "official", PASSWORD)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
         config_manager.config.servers.clear()
 
@@ -410,7 +414,7 @@ class TestExportImport:
         """覆盖导入不应破坏当前账号标记。"""
         account = account_manager.create_account("hero", "official", PASSWORD)
         account_manager.switch_account(account.id)
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
         account_manager.export_accounts(target)
 
         account_manager.import_accounts(target, force=True)
@@ -571,7 +575,7 @@ class TestAccountCliCommands:
                 str(config_path),
             ],
         )
-        target = tmp_path / "backup.dwrg"
+        target = tmp_path / "backup.identityv_cli_manager"
 
         result = cli_runner.invoke(
             app, ["account", "export", str(target), "--config", str(config_path)]
@@ -590,7 +594,7 @@ class TestAccountCliCommands:
             [
                 "account",
                 "export",
-                str(tmp_path / "b.dwrg"),
+                str(tmp_path / "b.identityv_cli_manager"),
                 "--config",
                 str(config_path),
             ],
@@ -615,7 +619,7 @@ class TestAccountCliCommands:
                 str(config_path),
             ],
         )
-        source = tmp_path / "backup.dwrg"
+        source = tmp_path / "backup.identityv_cli_manager"
         cli_runner.invoke(
             app, ["account", "export", str(source), "--config", str(config_path)]
         )
@@ -648,7 +652,7 @@ class TestAccountCliCommands:
                 str(config_path),
             ],
         )
-        source = tmp_path / "backup.dwrg"
+        source = tmp_path / "backup.identityv_cli_manager"
         cli_runner.invoke(
             app, ["account", "export", str(source), "--config", str(config_path)]
         )
@@ -685,7 +689,7 @@ class TestAccountCliCommands:
                 str(config_path),
             ],
         )
-        source = tmp_path / "backup.dwrg"
+        source = tmp_path / "backup.identityv_cli_manager"
         cli_runner.invoke(
             app, ["account", "export", str(source), "--config", str(config_path)]
         )
@@ -701,7 +705,7 @@ class TestAccountCliCommands:
         self, cli_runner: CliRunner, config_path: Path, tmp_path: Path
     ) -> None:
         """损坏文件应以 1 退出。"""
-        broken = tmp_path / "broken.dwrg"
+        broken = tmp_path / "broken.identityv_cli_manager"
         broken.write_text("{not json", encoding="utf-8")
 
         result = cli_runner.invoke(
@@ -719,7 +723,7 @@ class TestAccountCliCommands:
             [
                 "account",
                 "import",
-                str(tmp_path / "missing.dwrg"),
+                str(tmp_path / "missing.identityv_cli_manager"),
                 "--config",
                 str(config_path),
             ],

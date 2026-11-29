@@ -1,10 +1,10 @@
-"""``dwrg_manager.i18n`` 单元测试。
+"""``identityv_cli_manager.i18n`` 单元测试。
 
 覆盖：默认语言、切换语言、回退到 ``default``、键不存在返回键名、占位符格式化、
-非法语言抛 :class:`~dwrg_manager.exceptions.ValidationError`、目录缺失优雅降级、
+非法语言抛 :class:`~identityv_cli_manager.exceptions.ValidationError`、目录缺失优雅降级、
 中英文日期时间差异、时长与相对时间本地化。
 
-所有自定义目录都通过 pytest 的 ``tmp_path`` 构造，不触碰真实 ``~/.dwrg``。
+所有自定义目录都通过 pytest 的 ``tmp_path`` 构造，不触碰真实 ``~/.identityv_cli_manager``。
 """
 
 import json
@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from dwrg_manager.exceptions import ValidationError
-from dwrg_manager.i18n import (
+from identityv_cli_manager.exceptions import ValidationError
+from identityv_cli_manager.i18n import (
     Translator,
     format_date,
     format_datetime,

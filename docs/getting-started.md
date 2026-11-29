@@ -1,6 +1,6 @@
 # 开始使用
 
-本文介绍如何安装、首次运行、验证与卸载 `dwrg`。
+本文介绍如何安装、首次运行、验证与卸载 `identityv`。
 
 ## 一、前置条件
 
@@ -15,26 +15,26 @@
 ### 1. 使用 pipx（推荐，隔离环境）
 
 ```bash
-pipx install dwrg-cli-manager
+pipx install identityv-cli-manager
 ```
 
-安装后 `dwrg` 会加入 `PATH`，对应控制台脚本 `dwrg = "dwrg_manager.main:app"`。
+安装后 `identityv` 会加入 `PATH`，对应控制台脚本 `identityv = "identityv_cli_manager.main:app"`。
 
 ### 2. 使用 uv
 
 ```bash
 # 安装为独立的命令行工具
-uv tool install dwrg-cli-manager
+uv tool install identityv-cli-manager
 
 # 或不安装、直接运行
-uvx --from dwrg-cli-manager dwrg --version
+uvx --from identityv-cli-manager identityv --version
 ```
 
 ### 3. 源码 + venv
 
 ```bash
-git clone https://github.com/dwrg-team/dwrg-cli-manager.git
-cd dwrg-cli-manager
+git clone https://github.com/dwrg-team/identityv-cli-manager.git
+cd identityv-cli-manager
 
 # 创建并激活虚拟环境
 python -m venv venv
@@ -49,7 +49,7 @@ pip install -e ".[dev]"
 
 ```bash
 uv sync
-uv run dwrg --version
+uv run identityv --version
 ```
 
 ## 三、首次运行
@@ -59,7 +59,7 @@ uv run dwrg --version
 首次执行任意命令时，若默认配置文件不存在，程序会自动写入一份预置了默认渠道服的初始配置：
 
 ```text
-~/.config/dwrg/config.yaml
+~/.config/identityv/config.yaml
 ```
 
 该文件包含 `app` / `servers` / `accounts` 三部分。默认渠道服为 `official`、`bserver`、`test_server`，其中 `official` 被标记为默认。
@@ -67,15 +67,15 @@ uv run dwrg --version
 ### 2. 查看命令树
 
 ```bash
-dwrg help
+identityv help
 ```
 
-`dwrg` 不带任何参数时同样会打印帮助（`no_args_is_help=True`）。
+`identityv` 不带任何参数时同样会打印帮助（`no_args_is_help=True`）。
 
 ### 3. 查看初始状态
 
 ```bash
-dwrg status
+identityv status
 ```
 
 `status` 会展示版本、配置文件路径、当前渠道服、当前账号、渠道服与账号数量，并在最后检查本会话中的游戏进程状态。
@@ -83,7 +83,7 @@ dwrg status
 ### 4. 添加第一个账号
 
 ```bash
-dwrg account add --username tester --server official
+identityv account add --username tester --server official
 ```
 
 省略 `--password` 时会以隐藏输入方式提示录入密码：
@@ -99,25 +99,25 @@ Password:
 
 | 检查项 | 命令 | 预期 |
 |--------|------|------|
-| 版本 | `dwrg --version` | 输出 `DWRG CLI Manager <版本号>` |
-| 命令树 | `dwrg help` | 打印可用命令面板 |
-| 配置读写 | `dwrg config show` | 打印 `app.*` 配置项及渠道服 / 账号数量 |
-| 系统环境 | `dwrg diagnose` | 打印系统与启动环境检查结果 |
-| 运行状态 | `dwrg status` | 打印当前渠道服、账号与游戏运行状态 |
+| 版本 | `identityv --version` | 输出 `Identity V CLI Manager <版本号>` |
+| 命令树 | `identityv help` | 打印可用命令面板 |
+| 配置读写 | `identityv config show` | 打印 `app.*` 配置项及渠道服 / 账号数量 |
+| 系统环境 | `identityv diagnose` | 打印系统与启动环境检查结果 |
+| 运行状态 | `identityv status` | 打印游戏目录、游戏版本、当前默认档位、渠道服、账号与运行状态 |
 
 需要机器可读输出时，可为部分命令追加 `--format json`：
 
 ```bash
-dwrg server list --format json
+identityv server list --format json
 ```
 
 ## 五、环境变量（可选）
 
 | 变量 | 作用 |
 |------|------|
-| `DWRG_GAME_PATH` | 显式指定游戏可执行文件路径，优先于平台默认探测路径 |
-| `DWRG_ENCRYPTION_KEY` | 直接提供 Fernet 密钥，或提供口令由 PBKDF2 派生 |
-| `DWRG_KEY_FILE` | 自定义加密密钥文件路径（默认 `~/.dwrg/keyfile`） |
+| `IDV_GAME_PATH` | 显式指定游戏可执行文件路径，优先于平台默认探测路径 |
+| `IDV_ENCRYPTION_KEY` | 直接提供 Fernet 密钥，或提供口令由 PBKDF2 派生 |
+| `IDV_KEY_FILE` | 自定义加密密钥文件路径（默认 `~/.identityv_cli_manager/keyfile`） |
 
 详见 [配置](configuration.md)。
 
@@ -125,32 +125,32 @@ dwrg server list --format json
 
 ```bash
 # pipx
-pipx uninstall dwrg-cli-manager
+pipx uninstall identityv-cli-manager
 
 # uv tool
-uv tool uninstall dwrg-cli-manager
+uv tool uninstall identityv-cli-manager
 
 # pip（源码 / venv 安装）
-pip uninstall dwrg-cli-manager
+pip uninstall identityv-cli-manager
 ```
 
 如需一并清除本地数据，可手动删除以下目录（**含密钥与已保存的账号信息，请谨慎**）：
 
 | 路径 | 内容 |
 |------|------|
-| `~/.config/dwrg/` | 配置文件 `config.yaml` |
-| `~/.dwrg/` | 密钥文件、日志、插件目录、数据与缓存目录 |
+| `~/.config/identityv/` | 配置文件 `config.yaml` |
+| `~/.identityv_cli_manager/` | 密钥文件、日志、插件目录、数据与缓存目录 |
 
 ## 七、常见问题
 
-**Q：`dwrg: command not found`？**
-安装后 `dwrg` 应位于当前 Python 环境的脚本目录中。若使用 venv，请先激活；若使用 pipx，请运行 `pipx ensurepath`。
+**Q：`identityv: command not found`？**
+安装后 `identityv` 应位于当前 Python 环境的脚本目录中。若使用 venv，请先激活；若使用 pipx，请运行 `pipx ensurepath`。
 
 **Q：提示「配置文件解析失败」？**
-说明 `~/.config/dwrg/config.yaml` 内容非法。可参考 [常见问题排查](troubleshooting.md) 修复，或删除该文件后重新执行命令以重建默认配置。
+说明 `~/.config/identityv/config.yaml` 内容非法。可参考 [常见问题排查](troubleshooting.md) 修复，或删除该文件后重新执行命令以重建默认配置。
 
 **Q：命令输出中文出现乱码？**
 确保终端使用 UTF-8 编码。`--format json` 的输出直接写入标准输出且不折行，可安全通过管道交给 `jq`。
 
 **Q：游戏路径探测不到？**
-设置 `DWRG_GAME_PATH` 指向可执行文件；`dwrg diagnose` 会列出探测结果与建议。
+设置 `IDV_GAME_PATH` 指向可执行文件；`identityv diagnose` 会列出探测结果与建议。

@@ -23,8 +23,8 @@ from typing import Any
 
 import pytest
 
-from dwrg_manager.exceptions import ServerError, ValidationError
-from dwrg_manager.servers.checkout import (
+from identityv_cli_manager.exceptions import ServerError, ValidationError
+from identityv_cli_manager.servers.checkout import (
     CACHE_DIR_NAME,
     ChannelSwitcher,
     SwitchMode,
@@ -664,7 +664,7 @@ class TestResultSerialization:
 
     def test_checkout_result_to_dict(self) -> None:
         """CheckoutResult 可序列化且 mode 为字符串。"""
-        from dwrg_manager.servers.checkout import CheckoutResult
+        from identityv_cli_manager.servers.checkout import CheckoutResult
 
         result = CheckoutResult(
             success=True, target="bserver", mode=SwitchMode.CACHE, restored_files=3
@@ -677,7 +677,7 @@ class TestResultSerialization:
 
     def test_sync_result_to_dict(self) -> None:
         """SyncResult 列表字段为副本。"""
-        from dwrg_manager.servers.checkout import SyncResult
+        from identityv_cli_manager.servers.checkout import SyncResult
 
         result = SyncResult(success=True, missing_files=["a"])
         data = result.to_dict()
@@ -687,7 +687,7 @@ class TestResultSerialization:
 
     def test_download_result_to_dict(self, tmp_path: Path) -> None:
         """DownloadResult 的 game_dir 转为字符串。"""
-        from dwrg_manager.servers.checkout import DownloadResult
+        from identityv_cli_manager.servers.checkout import DownloadResult
 
         result = DownloadResult(success=True, server="official", game_dir=tmp_path)
         data = result.to_dict()

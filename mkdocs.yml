@@ -2,12 +2,12 @@
 # 本文件不引用 mkdocstrings：API 说明以纯 Markdown 手写，避免增加构建期依赖。
 
 site_name: 第五人格命令行管理器
-site_description: 第五人格多渠道服 / 多账号命令行管理工具（dwrg）用户与开发文档
-repo_url: https://github.com/dwrg-team/dwrg-cli-manager
-repo_name: dwrg-team/dwrg-cli-manager
+site_description: 第五人格多渠道服 / 多账号命令行管理工具（identityv）用户与开发文档
+repo_url: https://github.com/dwrg-team/identityv-cli-manager
+repo_name: dwrg-team/identityv-cli-manager
 docs_dir: docs
 use_directory_urls: true
-copyright: MIT License · DWRG Team
+copyright: MIT License · Identity V Team
 
 theme:
   name: material

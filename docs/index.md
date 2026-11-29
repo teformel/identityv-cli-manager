@@ -1,6 +1,6 @@
 # 第五人格命令行管理器
 
-一个面向**多渠道服 / 多账号**场景的第五人格命令行管理工具，命令名为 `dwrg`。
+一个面向**多渠道服 / 多账号**场景的第五人格命令行管理工具，命令名为 `identityv`。
 
 基于 Python 3.10+ 构建，采用 Typer + Rich + Pydantic V2，覆盖账号、渠道服、资源、启动、配置与插件六类能力，并提供系统诊断与状态检查。
 
@@ -23,39 +23,46 @@
 安装（以 pipx 为例）：
 
 ```bash
-pipx install dwrg-cli-manager
+pipx install identityv-cli-manager
 ```
 
 确认版本与命令树：
 
 ```bash
-dwrg --version
+identityv --version
 ```
 
 ```text
-DWRG CLI Manager 1.0.0
+Identity V CLI Manager 1.0.0
 ```
 
 ```bash
-dwrg help
+identityv help
 ```
 
 ```text
 可用命令
- account   账号管理
- server    渠道服管理
- resource  资源管理
- launch    启动管理
- config    配置管理
- plugin    插件管理
- diagnose  系统诊断
- status    状态检查
+ account    账号管理
+ server     渠道服管理
+ resource   画质档位资源包管理
+ launch     启动管理
+ config     配置管理
+ plugin     插件管理
+ gacha      抽卡记录
+ checkout   秒级切换渠道服
+ sync       校验并修复游戏文件
+ download   下载客户端并选择档位
+ predownload 下载 / 应用增量更新包
+ log        提取抽卡记录链接
+ update     更新工具自身
+ diagnose   系统诊断
+ status     状态检查
 ```
 
 添加一个账号并查看当前状态：
 
 ```bash
-dwrg account add --username tester --server official --password secret123
+identityv account add --username tester --server official --password secret123
 ```
 
 ```text
@@ -63,14 +70,17 @@ dwrg account add --username tester --server official --password secret123
 ```
 
 ```bash
-dwrg status
+identityv status
 ```
 
 ```text
  项目          值
  版本          1.0.0
- 配置文件      /home/<user>/.config/dwrg/config.yaml
+ 配置文件      /home/<user>/.config/identityv/config.yaml
+ 游戏目录      /home/<user>/.identityv_cli_manager/game
  当前渠道服    official (1.0.0)
+ 游戏版本      未知
+ 当前默认档位  未选择
  当前账号      tester (3f1c2ab9...)
  渠道服数量    3
  账号数量      1
@@ -83,17 +93,23 @@ dwrg status
 
 | 命令 | 作用 | 子命令 |
 |------|------|--------|
-| `dwrg help` | 显示命令总览 | — |
-| `dwrg diagnose` | 系统诊断：环境、配置与启动条件 | — |
-| `dwrg status` | 显示渠道服、账号与游戏运行状态 | — |
-| `dwrg account` | 账号管理 | `add` `list` `switch` `remove` `status` `login` `logout` |
-| `dwrg server` | 渠道服管理 | `list` `current` `detect` `switch` `show` `info` `add` `remove` `set-default` |
-| `dwrg resource` | 资源管理 | `check` `verify` `update` `clean` `info` |
-| `dwrg launch` | 启动管理 | `start` `stop` `status`（不带子命令时等同 `start`） |
-| `dwrg config` | 配置管理 | `show` `set` `unset` `reset` `export` `import` |
-| `dwrg plugin` | 插件管理 | `list` `info` `enable` `disable` |
+| `identityv help` | 显示命令总览 | — |
+| `identityv diagnose` | 系统诊断：环境、配置与启动条件 | — |
+| `identityv status` | 显示游戏目录、版本、档位与运行状态 | — |
+| `identityv account` | 账号管理 | `add` `list` `switch` `remove` `status` `login` `logout` |
+| `identityv server` | 渠道服管理 | `list` `current` `detect` `switch` `show` `info` `add` `remove` `set-default` |
+| `identityv checkout` | 秒级切换渠道服 | `[server]` `--force-sync` `--force` |
+| `identityv sync` | 校验并修复游戏文件 | `--repair` `--force` `--new` |
+| `identityv download` | 下载客户端并选择档位 | `[server] [tier]` `--force` |
+| `identityv resource` | 画质档位与资源清单 | `sd` `hd` `uhd`（无参进档位菜单）`index` `check` `verify` `update` `clean` `info` |
+| `identityv predownload` | 增量包预下载 / 应用 | `apply` `--apply` `--config-url` |
+| `identityv log` | 提取抽卡记录链接 | `--open/-o` `--dir/-d` |
+| `identityv launch` | 启动管理 | `start` `stop` `status`（不带子命令时等同 `start`） |
+| `identityv config` | 配置管理 | `show` `set` `unset` `reset` `export` `import` |
+| `identityv plugin` | 插件管理 | `list` `info` `enable` `disable` |
+| `identityv update` | 更新工具自身 | — |
 
-全局选项：`--version / -V`、`--verbose / -v`、`--lang`。
+全局选项：`--path / -p`、`--version / -V`、`--verbose / -v`、`--lang`。
 
 完整的语法、选项、参数、示例与退出码见 [CLI 命令参考](cli-reference.md)。
 

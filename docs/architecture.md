@@ -1,6 +1,6 @@
 # 架构设计
 
-本页说明 `dwrg` 的分层架构、模块职责、关键数据流与设计决策。
+本页说明 `identityv` 的分层架构、模块职责、关键数据流与设计决策。
 
 ## 一、分层架构
 
@@ -71,7 +71,7 @@ flowchart TB
 | 包入口 | `__init__.py` | 版本 / 作者元数据；`get_app()` 惰性导入 Typer 应用 |
 | 主入口 | `main.py` | 控制台脚本入口，转发 `cli.app` |
 | CLI | `cli.py` | Typer 应用与全部命令的**唯一定义处**，含错误转换与输出格式化 |
-| 异常 | `exceptions.py` | `DWRGError` 体系，统一 `user_message()` |
+| 异常 | `exceptions.py` | `IDVError` 体系，统一 `user_message()` |
 | 配置模型 | `config/models.py` | 配置领域**唯一**数据模型：`Config` / `AppConfig` / `ServerConfig` / `AccountConfig` 及常量 |
 | 配置管理器 | `config/manager.py` | 加载 / 原子保存 / CRUD / 导入导出 / 应用级键设置 |
 | 账号 | `accounts/manager.py`、`models.py` | 账号 CRUD、切换、登录、密码加解密与校验；`Account` / `LoginResult` 运行时模型 |
@@ -95,7 +95,7 @@ sequenceDiagram
     participant M as 业务 Manager
     participant FS as 文件系统
 
-    U->>CLI: dwrg <命令> [选项]
+    U->>CLI: identityv <命令> [选项]
     CLI->>CLI: 顶层回调解析 --lang / --verbose
     CLI->>CM: 读取 app.language（可被 --lang 覆盖）
     CLI->>M: 构造 Manager(ConfigManager)
@@ -158,12 +158,12 @@ __all__ = ["ServerConfig", "ServerManagerConfig", "ServerStatus"]
 
 ### 2. security 包收敛加密能力
 
-加密与校验实现**只**存在于 `dwrg_manager.security`：
+加密与校验实现**只**存在于 `identityv_cli_manager.security`：
 
 - `security.crypto` —— 密钥、对称加解密、密码哈希；
 - `security.validation` —— 用户名 / 密码 / 账号 ID / 渠道服 / 版本号 / 语言 / 路径校验。
 
-`utils/crypto.py` 与 `utils/security.py` 保留为**向后兼容再导出层**，新代码应直接 `from dwrg_manager.security import ...`。
+`utils/crypto.py` 与 `utils/security.py` 保留为**向后兼容再导出层**，新代码应直接 `from identityv_cli_manager.security import ...`。
 
 ### 3. 原子写入
 
@@ -177,13 +177,13 @@ __all__ = ["ServerConfig", "ServerManagerConfig", "ServerStatus"]
 
 任何一步失败都会清理临时文件，保证目标文件要么是完整的旧版本、要么是完整的新版本。
 
-### 4. DWRGError 异常体系
+### 4. IDVError 异常体系
 
-所有对外异常派生自 `DWRGError`（`exceptions.py`），每类携带面向用户的中文前缀，并通过 `user_message()` 生成单行提示：
+所有对外异常派生自 `IDVError`（`exceptions.py`），每类携带面向用户的中文前缀，并通过 `user_message()` 生成单行提示：
 
 | 异常 | 前缀 | 典型归属 |
 |------|------|----------|
-| `DWRGError` | `错误` | 基类 |
+| `IDVError` | `错误` | 基类 |
 | `ConfigError` | `配置错误` | 配置读写与取值 |
 | `AccountError` | `账号错误` | 账号业务 |
 | `ServerError` | `渠道服错误` | 渠道服业务与网络探测 |

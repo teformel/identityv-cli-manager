@@ -10,7 +10,7 @@ import os
 # 添加项目路径
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from dwrg_manager.utils.security import encrypt_data, decrypt_data
+from identityv_cli_manager.utils.security import encrypt_data, decrypt_data
 
 print("简单测试开始...")
 print("=" * 50)

@@ -1,8 +1,8 @@
 """
 安全模块单元测试
 
-覆盖 :mod:`dwrg_manager.security.crypto` 的加解密、口令加密、密钥管理与密码哈希，
-以及 :mod:`dwrg_manager.security.validation` 的全部输入校验函数。
+覆盖 :mod:`identityv_cli_manager.security.crypto` 的加解密、口令加密、密钥管理与密码哈希，
+以及 :mod:`identityv_cli_manager.security.validation` 的全部输入校验函数。
 """
 
 from pathlib import Path
@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 from cryptography.fernet import Fernet
 
-from dwrg_manager.exceptions import SecurityError
-from dwrg_manager.exceptions import ValidationError as DWRGValidationError
-from dwrg_manager.security import crypto as crypto_module
-from dwrg_manager.security.crypto import (
+from identityv_cli_manager.exceptions import SecurityError
+from identityv_cli_manager.exceptions import ValidationError as IDVValidationError
+from identityv_cli_manager.security import crypto as crypto_module
+from identityv_cli_manager.security.crypto import (
     CryptoManager,
     decrypt_data,
     decrypt_with_password,
@@ -23,7 +23,7 @@ from dwrg_manager.security.crypto import (
     hash_password,
     verify_password,
 )
-from dwrg_manager.security.validation import (
+from identityv_cli_manager.security.validation import (
     validate_account_id,
     validate_language,
     validate_password,
@@ -139,7 +139,7 @@ class TestKeyFileManagement:
     def test_environment_key_takes_precedence(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """环境变量 ``DWRG_ENCRYPTION_KEY`` 应优先于密钥文件。"""
+        """环境变量 ``IDV_ENCRYPTION_KEY`` 应优先于密钥文件。"""
         env_key = generate_key()
         monkeypatch.setenv(crypto_module.ENV_KEY, env_key)
 
@@ -258,17 +258,17 @@ class TestValidateUsername:
     @pytest.mark.parametrize("value", ["ab", "a" * 21])
     def test_rejects_out_of_range_length(self, value: str) -> None:
         """长度越界应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_username(value)
 
     def test_rejects_illegal_characters(self) -> None:
         """非法字符应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_username("bad name")
 
     def test_rejects_non_string(self) -> None:
         """非字符串应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_username(123)  # type: ignore[arg-type]
 
 
@@ -283,17 +283,17 @@ class TestValidatePassword:
     @pytest.mark.parametrize("value", ["12345", "a" * 129])
     def test_rejects_out_of_range_length(self, value: str) -> None:
         """长度越界应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_password(value)
 
     def test_rejects_whitespace_only(self) -> None:
         """全空白密码应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_password("        ")
 
     def test_rejects_non_string(self) -> None:
         """非字符串应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_password(None)  # type: ignore[arg-type]
 
 
@@ -307,12 +307,12 @@ class TestValidateAccountId:
 
     def test_rejects_short_id(self) -> None:
         """过短的 ID 应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_account_id("short")
 
     def test_rejects_non_string(self) -> None:
         """非字符串应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_account_id(1)  # type: ignore[arg-type]
 
 
@@ -327,7 +327,7 @@ class TestValidateServerName:
     @pytest.mark.parametrize("value", ["", "   ", "bad name"])
     def test_rejects_empty_or_illegal(self, value: str) -> None:
         """空或含非法字符应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_server_name(value)
 
     def test_accepts_name_in_known_set(self) -> None:
@@ -336,7 +336,7 @@ class TestValidateServerName:
 
     def test_rejects_name_outside_known_set(self) -> None:
         """不在已知集合中应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_server_name("guild", known=["official"])
 
 
@@ -350,12 +350,12 @@ class TestValidateVersion:
 
     def test_rejects_invalid_version(self) -> None:
         """非数字点分格式应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_version("v1")
 
     def test_rejects_non_string(self) -> None:
         """非字符串应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_version(1.0)  # type: ignore[arg-type]
 
 
@@ -369,12 +369,12 @@ class TestValidateLanguage:
 
     def test_rejects_unsupported_language(self) -> None:
         """不受支持语言应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_language("xx-XX")
 
     def test_rejects_non_string(self) -> None:
         """非字符串应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_language(1)  # type: ignore[arg-type]
 
 
@@ -397,15 +397,15 @@ class TestValidatePath:
 
     def test_rejects_path_outside_base(self, tmp_path: Path) -> None:
         """越出允许目录应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_path(tmp_path.parent / "elsewhere", base=tmp_path)
 
     def test_rejects_missing_path_when_required(self, tmp_path: Path) -> None:
         """要求存在但缺失时应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_path(tmp_path / "missing", must_exist=True)
 
     def test_rejects_invalid_type(self) -> None:
         """非字符串/Path 应被拒绝。"""
-        with pytest.raises(DWRGValidationError):
+        with pytest.raises(IDVValidationError):
             validate_path(123)  # type: ignore[arg-type]

@@ -1,5 +1,5 @@
 ---
-name: plugin-system-standards-dwrg
+name: plugin-system-standards-identityv
 description: 第五人格命令行管理器的插件系统标准和规范
 metadata:
   node_type: memory
@@ -50,7 +50,7 @@ metadata:
 ### 1. 插件基础接口
 
 ```python
-# src/dwrg_manager/plugins/base.py
+# src/identityv_cli_manager/plugins/base.py
 from abc import ABC, abstractmethod
 from typing import Dict, Any, List, Optional, Type, Callable
 from dataclasses import dataclass
@@ -196,7 +196,7 @@ class PluginInterface(ABC):
 ### 2. 插件管理器
 
 ```python
-# src/dwrg_manager/plugins/manager.py
+# src/identityv_cli_manager/plugins/manager.py
 import os
 import sys
 import importlib
@@ -208,9 +208,9 @@ from dataclasses import dataclass
 from enum import Enum
 import json
 
-from dwrg_manager.plugins.base import PluginInterface, PluginInfo, PluginManifest, PluginStatus
-from dwrg_manager.utils.logger import logger
-from dwrg_manager.config.manager import ConfigManager
+from identityv_cli_manager.plugins.base import PluginInterface, PluginInfo, PluginManifest, PluginStatus
+from identityv_cli_manager.utils.logger import logger
+from identityv_cli_manager.config.manager import ConfigManager
 
 class PluginLoadError(Exception):
     """插件加载错误"""
@@ -237,7 +237,7 @@ class PluginManager:
     
     def __init__(self, config_manager: ConfigManager, plugin_dir: Path = None):
         self.config_manager = config_manager
-        self.plugin_dir = plugin_dir or Path.home() / '.dwrg-cli' / 'plugins'
+        self.plugin_dir = plugin_dir or Path.home() / '.identityv_cli_manager-cli' / 'plugins'
         self.plugin_dir.mkdir(parents=True, exist_ok=True)
         
         # 插件存储
@@ -652,8 +652,8 @@ class PluginManager:
 """
 示例插件 - 展示插件开发的基本结构
 """
-from dwrg_manager.plugins.base import PluginInterface, PluginInfo
-from dwrg_manager.utils.logger import logger
+from identityv_cli_manager.plugins.base import PluginInterface, PluginInfo
+from identityv_cli_manager.utils.logger import logger
 
 class ExamplePlugin(PluginInterface):
     """示例插件"""
@@ -706,7 +706,7 @@ class ExamplePlugin(PluginInterface):
             "example": {
                 "name": "示例命令",
                 "description": "这是一个示例命令",
-                "usage": "dwrg example [options]",
+                "usage": "identityv example [options]",
                 "options": [
                     {
                         "name": "--option",
@@ -835,7 +835,7 @@ class ExamplePlugin(PluginInterface):
     "example": {
       "name": "示例命令",
       "description": "这是一个示例命令",
-      "usage": "dwrg example [options]",
+      "usage": "identityv example [options]",
       "options": [
         {
           "name": "--option",
@@ -852,7 +852,7 @@ class ExamplePlugin(PluginInterface):
 ### 3. 插件配置规范
 
 ```python
-# src/dwrg_manager/plugins/config.py
+# src/identityv_cli_manager/plugins/config.py
 from typing import Dict, Any, Optional
 from dataclasses import dataclass, asdict
 from pathlib import Path
@@ -980,8 +980,8 @@ import tempfile
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from dwrg_manager.plugins.manager import PluginManager, PluginLoadError
-from dwrg_manager.plugins.base import PluginInterface, PluginInfo
+from identityv_cli_manager.plugins.manager import PluginManager, PluginLoadError
+from identityv_cli_manager.plugins.base import PluginInterface, PluginInfo
 
 class MockPlugin(PluginInterface):
     """模拟插件"""
@@ -1193,7 +1193,7 @@ class TestPlugin(MockPlugin):
 import pytest
 from unittest.mock import Mock
 
-from dwrg_manager.plugins.base import PluginInterface, PluginInfo
+from identityv_cli_manager.plugins.base import PluginInterface, PluginInfo
 
 class TestPluginInterface:
     """插件接口测试"""
@@ -1384,14 +1384,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_NAME="$(basename "$SCRIPT_DIR")"
 
 # 检查插件管理器
-if ! command -v dwrg &> /dev/null; then
-    echo "错误: 未找到 dwrg 命令"
+if ! command -v identityv &> /dev/null; then
+    echo "错误: 未找到 identityv 命令"
     exit 1
 fi
 
 # 安装插件
 echo "安装插件: ${PLUGIN_NAME}"
-dwrg plugin install "${SCRIPT_DIR}"
+identityv plugin install "${SCRIPT_DIR}"
 
 echo "插件安装完成"
 EOF
@@ -1409,14 +1409,14 @@ echo "开始卸载插件..."
 PLUGIN_NAME="$(basename "$(dirname "$0")")"
 
 # 检查插件管理器
-if ! command -v dwrg &> /dev/null; then
-    echo "错误: 未找到 dwrg 命令"
+if ! command -v identityv &> /dev/null; then
+    echo "错误: 未找到 identityv 命令"
     exit 1
 fi
 
 # 卸载插件
 echo "卸载插件: ${PLUGIN_NAME}"
-dwrg plugin uninstall "${PLUGIN_NAME}"
+identityv plugin uninstall "${PLUGIN_NAME}"
 
 echo "插件卸载完成"
 EOF

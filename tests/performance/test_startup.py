@@ -14,10 +14,10 @@ from pathlib import Path
 
 import pytest
 
-import dwrg_manager
-from dwrg_manager.config import ConfigManager
+import identityv_cli_manager
+from identityv_cli_manager.config import ConfigManager
 
-#: 导入 ``dwrg_manager.cli``（连带 typer / rich / pydantic 等）允许的最长耗时（秒）
+#: 导入 ``identityv_cli_manager.cli``（连带 typer / rich / pydantic 等）允许的最长耗时（秒）
 MAX_IMPORT_SECONDS = 8.0
 
 #: 列出 500 个渠道服允许的最长耗时（秒）
@@ -28,22 +28,22 @@ SERVER_COUNT = 500
 
 
 def _src_dir() -> Path:
-    """返回 ``dwrg_manager`` 所在包目录的父目录（即 ``src``）。
+    """返回 ``identityv_cli_manager`` 所在包目录的父目录（即 ``src``）。
 
     Returns:
         ``src`` 目录路径。
     """
-    return Path(dwrg_manager.__file__).resolve().parent.parent
+    return Path(identityv_cli_manager.__file__).resolve().parent.parent
 
 
 @pytest.mark.performance
 @pytest.mark.slow
 def test_import_cli_module_stays_within_budget() -> None:
-    """子进程中导入 ``dwrg_manager.cli`` 的耗时应在预算之内。"""
+    """子进程中导入 ``identityv_cli_manager.cli`` 的耗时应在预算之内。"""
     code = (
         "import time;"
         "start = time.perf_counter();"
-        "import dwrg_manager.cli;"  # noqa: F401
+        "import identityv_cli_manager.cli;"  # noqa: F401
         "print(time.perf_counter() - start)"
     )
     env = dict(os.environ)

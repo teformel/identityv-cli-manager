@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 # 测试安全模块
 try:
-    from dwrg_manager.utils.security import encrypt_data, decrypt_data
+    from identityv_cli_manager.utils.security import encrypt_data, decrypt_data
     print("✓ 安全模块导入成功")
 except ImportError as e:
     print(f"✗ 安全模块导入失败: {e}")
@@ -32,7 +32,7 @@ print("✓ 加密解密验证通过")
 
 # 测试账号管理器
 try:
-    from dwrg_manager.accounts.manager import AccountManager
+    from identityv_cli_manager.accounts.manager import AccountManager
     print("✓ 账号管理器导入成功")
 except ImportError as e:
     print(f"✗ 账号管理器导入失败: {e}")
@@ -45,7 +45,7 @@ temp_dir = tempfile.mkdtemp()
 config_path = os.path.join(temp_dir, "config.json")
 
 try:
-    from dwrg_manager.config.manager import ConfigManager
+    from identityv_cli_manager.config.manager import ConfigManager
     config_manager = ConfigManager(config_path)
     account_manager = AccountManager()
     account_manager.config_manager = config_manager

@@ -63,18 +63,18 @@ sh scripts/release.sh                    # 需要先打 tag 且工作区干净
 ### 5. 远程 / 容器内部署
 
 ```sh
-# 默认：源=仓库根，目标=$HOME/.local/share/dwrg-cli
+# 默认：源=仓库根，目标=$HOME/.local/share/identityv-cli
 sh scripts/install-remote.sh
 
 # 显式指定源与目标
-sh scripts/install-remote.sh /path/to/repo /opt/dwrg
+sh scripts/install-remote.sh /path/to/repo /opt/identityv
 
 # 仅指定目标目录
-DEST_DIR=/srv/dwrg sh scripts/install-remote.sh
+DEST_DIR=/srv/identityv sh scripts/install-remote.sh
 ```
 
-部署后会生成 `deploy/dwrg.service`（systemd user unit 模板，`Type=oneshot`，
-因为 `dwrg` 是交互式 CLI，不是常驻服务），并打印启用步骤。
+部署后会生成 `deploy/identityv.service`（systemd user unit 模板，`Type=oneshot`，
+因为 `identityv` 是交互式 CLI，不是常驻服务），并打印启用步骤。
 
 ## 说明与注意
 

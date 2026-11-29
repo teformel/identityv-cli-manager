@@ -1,18 +1,18 @@
 """向后兼容层与包入口的单元测试。
 
-覆盖 :mod:`dwrg_manager.utils.config` 的轻量 YAML 读写，以及
+覆盖 :mod:`identityv_cli_manager.utils.config` 的轻量 YAML 读写，以及
 ``utils.crypto`` / ``utils.security`` 两个再导出层与 ``main`` / ``get_app``
 入口是否仍可用。这些代码本身不承载业务逻辑，但一旦被误删或改名，
-旧脚本的 ``from dwrg_manager.utils import ...`` 会直接崩溃。
+旧脚本的 ``from identityv_cli_manager.utils import ...`` 会直接崩溃。
 """
 
 import importlib
 
 import pytest
 
-from dwrg_manager import __version__, get_app
-from dwrg_manager.exceptions import ConfigError
-from dwrg_manager.utils import config as config_utils
+from identityv_cli_manager import __version__, get_app
+from identityv_cli_manager.exceptions import ConfigError
+from identityv_cli_manager.utils import config as config_utils
 
 
 @pytest.mark.unit
@@ -21,8 +21,8 @@ class TestCompatExports:
 
     def test_utils_crypto_reexports_security_functions(self) -> None:
         """``utils.crypto`` 应再导出与安全模块相同的函数对象。"""
-        compat = importlib.import_module("dwrg_manager.utils.crypto")
-        security = importlib.import_module("dwrg_manager.security.crypto")
+        compat = importlib.import_module("identityv_cli_manager.utils.crypto")
+        security = importlib.import_module("identityv_cli_manager.security.crypto")
 
         assert compat.encrypt_data is security.encrypt_data
         assert compat.decrypt_data is security.decrypt_data
@@ -32,8 +32,8 @@ class TestCompatExports:
 
     def test_utils_security_reexports_password_helpers(self) -> None:
         """``utils.security`` 应再导出与安全模块相同的密码函数对象。"""
-        compat = importlib.import_module("dwrg_manager.utils.security")
-        crypto = importlib.import_module("dwrg_manager.security.crypto")
+        compat = importlib.import_module("identityv_cli_manager.utils.security")
+        crypto = importlib.import_module("identityv_cli_manager.security.crypto")
 
         assert compat.encrypt_with_password is crypto.encrypt_with_password
         assert compat.decrypt_with_password is crypto.decrypt_with_password
@@ -48,8 +48,8 @@ class TestCompatExports:
         assert __version__
 
     def test_main_module_exposes_app(self) -> None:
-        """``python -m dwrg_manager.main`` 的入口对象应存在。"""
-        main = importlib.import_module("dwrg_manager.main")
+        """``python -m identityv_cli_manager.main`` 的入口对象应存在。"""
+        main = importlib.import_module("identityv_cli_manager.main")
 
         assert main.app is get_app()
 
@@ -59,11 +59,11 @@ class TestConfigUtils:
     """轻量 YAML 配置读写。"""
 
     def test_default_config_path_points_to_user_profile(self) -> None:
-        """默认路径应为 ``~/.config/dwrg/config.yaml``。"""
+        """默认路径应为 ``~/.config/identityv/config.yaml``。"""
         path = config_utils.default_config_path()
 
         assert path.name == "config.yaml"
-        assert path.parent.name == "dwrg"
+        assert path.parent.name == "identityv"
 
     def test_load_missing_file_returns_empty_dict(self, tmp_path) -> None:
         """文件不存在时返回空字典。"""

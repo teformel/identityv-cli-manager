@@ -14,19 +14,22 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from dwrg_manager import cli as cli_module
-from dwrg_manager.accounts.gacha import GachaScanResult
-from dwrg_manager.cli import app
-from dwrg_manager.launcher.models import GameStatus, LaunchPlan, LaunchResult
-from dwrg_manager.resources.models import ResourceCheckResult, ResourceUpdateResult
-from dwrg_manager.servers.checkout import (
+from identityv_cli_manager import cli as cli_module
+from identityv_cli_manager.accounts.gacha import GachaScanResult
+from identityv_cli_manager.cli import app
+from identityv_cli_manager.launcher.models import GameStatus, LaunchPlan, LaunchResult
+from identityv_cli_manager.resources.models import (
+    ResourceCheckResult,
+    ResourceUpdateResult,
+)
+from identityv_cli_manager.servers.checkout import (
     CheckoutResult,
     DownloadResult,
     SwitchMode,
     SyncResult,
 )
-from dwrg_manager.servers.models import ServerStatus
-from dwrg_manager.utils.updater import (
+from identityv_cli_manager.servers.models import ServerStatus
+from identityv_cli_manager.utils.updater import (
     STATUS_OUTDATED,
     STATUS_UNKNOWN,
     STATUS_UP_TO_DATE,
@@ -407,7 +410,7 @@ class TestLaunchCommands:
                 self.last_plan = LaunchPlan(
                     command=["IdentityV.exe", "-graphics=hd"],
                     working_dir="/tmp/game",
-                    env_vars={"DWRG_SERVER": "official"},
+                    env_vars={"IDV_SERVER": "official"},
                     account_id="acc",
                     server_name="official",
                     game_path="/tmp/game/IdentityV.exe",
@@ -494,7 +497,7 @@ class TestConfigAndPlugins:
         plugin_dir = tmp_path / "plugins"
         plugin_dir.mkdir()
         (plugin_dir / "demo.py").write_text(
-            "from dwrg_manager.plugins import Plugin\n"
+            "from identityv_cli_manager.plugins import Plugin\n"
             "class Demo(Plugin):\n"
             "    name = 'demo'\n"
             "    version = '1.0.0'\n"

@@ -1,5 +1,5 @@
 ---
-name: performance-standards-dwrg
+name: performance-standards-identityv
 description: 第五人格命令行管理器的性能标准和规范
 metadata:
   node_type: memory
@@ -52,7 +52,7 @@ metadata:
 ### 1. 异步编程规范
 
 ```python
-# src/dwrg_manager/utils/async_utils.py
+# src/identityv_cli_manager/utils/async_utils.py
 import asyncio
 import aiofiles
 import aiohttp
@@ -274,7 +274,7 @@ class AsyncDownloadManager:
 ### 2. 缓存管理规范
 
 ```python
-# src/dwrg_manager/utils/cache_manager.py
+# src/identityv_cli_manager/utils/cache_manager.py
 import asyncio
 import time
 import pickle
@@ -314,7 +314,7 @@ class CacheManager:
     
     def __init__(self, config: CacheConfig, cache_dir: Optional[Path] = None):
         self.config = config
-        self.cache_dir = cache_dir or Path.home() / '.dwrg-cli' / 'cache'
+        self.cache_dir = cache_dir or Path.home() / '.identityv_cli_manager-cli' / 'cache'
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         
         # 内存缓存
@@ -544,7 +544,7 @@ class CacheManager:
 ### 3. 内存管理规范
 
 ```python
-# src/dwrg_manager/utils/memory_manager.py
+# src/identityv_cli_manager/utils/memory_manager.py
 import gc
 import psutil
 import tracemalloc
@@ -737,9 +737,9 @@ import asyncio
 import time
 import tempfile
 from pathlib import Path
-from dwrg_manager.utils.async_utils import AsyncPerformanceManager
-from dwrg_manager.utils.cache_manager import CacheManager, CacheConfig
-from dwrg_manager.utils.memory_manager import MemoryManager
+from identityv_cli_manager.utils.async_utils import AsyncPerformanceManager
+from identityv_cli_manager.utils.cache_manager import CacheManager, CacheConfig
+from identityv_cli_manager.utils.memory_manager import MemoryManager
 
 class TestPerformanceManager:
     """性能管理器测试"""
@@ -919,8 +919,8 @@ import asyncio
 import time
 import statistics
 from pathlib import Path
-from dwrg_manager.utils.async_utils import AsyncFileHandler, AsyncDownloadManager
-from dwrg_manager.utils.cache_manager import CacheManager, CacheConfig
+from identityv_cli_manager.utils.async_utils import AsyncFileHandler, AsyncDownloadManager
+from identityv_cli_manager.utils.cache_manager import CacheManager, CacheConfig
 
 class TestBenchmarks:
     """基准测试"""
@@ -1054,7 +1054,7 @@ class TestBenchmarks:
 ### 1. 性能监控工具
 
 ```python
-# src/dwrg_manager/monitoring/performance_monitor.py
+# src/identityv_cli_manager/monitoring/performance_monitor.py
 import asyncio
 import time
 import psutil

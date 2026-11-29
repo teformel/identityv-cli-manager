@@ -1,12 +1,12 @@
 """
 资源索引传输层单元测试
 
-覆盖 :mod:`dwrg_manager.resources.transports` 的两条实现：
+覆盖 :mod:`identityv_cli_manager.resources.transports` 的两条实现：
 
-* :class:`~dwrg_manager.resources.transports.HttpIndexTransport`：用注入的假
+* :class:`~identityv_cli_manager.resources.transports.HttpIndexTransport`：用注入的假
   ``aiohttp`` 会话驱动 ``HEAD`` 探测，覆盖 MD5 ETag、分片 ETag、缺失 / 非法
   ``Content-Length``、非 200、异常降级与空资源源等分支。**不访问真实网络**。
-* :class:`~dwrg_manager.resources.transports.LocalIndexTransport`：在
+* :class:`~identityv_cli_manager.resources.transports.LocalIndexTransport`：在
   ``tmp_path`` 上构造目录树，覆盖递归扫描、忽略名单、清单落盘、目录推导
   与读写失败降级。
 
@@ -19,16 +19,16 @@ from pathlib import Path
 
 import pytest
 
-from dwrg_manager.config.models import ResourceSourceConfig
-from dwrg_manager.resources.models import ResourceManifest, ResourceServer
-from dwrg_manager.resources.transports import (
+from identityv_cli_manager.config.models import ResourceSourceConfig
+from identityv_cli_manager.resources.models import ResourceManifest, ResourceServer
+from identityv_cli_manager.resources.transports import (
     HttpIndexTransport,
     LocalIndexTransport,
     is_full_md5_etag,
     normalize_etag,
     url_basename,
 )
-from dwrg_manager.resources.validator import Validator
+from identityv_cli_manager.resources.validator import Validator
 
 
 # --------------------------------------------------------------------------- #

@@ -1,14 +1,14 @@
 """
 全局测试夹具
 
-本模块提供隔离的运行环境，确保任何测试都不会读写真实的 ``~/.config/dwrg``
-与 ``~/.dwrg``：
+本模块提供隔离的运行环境，确保任何测试都不会读写真实的 ``~/.config/identityv``
+与 ``~/.identityv_cli_manager``：
 
 * 通过 ``monkeypatch`` 把 ``HOME`` / ``USERPROFILE`` / ``XDG_CONFIG_HOME``
-  重定向到 ``tmp_path``，使 :func:`dwrg_manager.config.manager.default_config_path`
+  重定向到 ``tmp_path``，使 :func:`identityv_cli_manager.config.manager.default_config_path`
   与 :func:`pathlib.Path.home` 都落在临时目录；
-* 通过 ``DWRG_KEY_FILE`` 指定临时密钥文件，并清空 ``DWRG_ENCRYPTION_KEY``，
-  避免进程级 :class:`~dwrg_manager.security.crypto.CryptoManager` 单例使用真实密钥；
+* 通过 ``IDV_KEY_FILE`` 指定临时密钥文件，并清空 ``IDV_ENCRYPTION_KEY``，
+  避免进程级 :class:`~identityv_cli_manager.security.crypto.CryptoManager` 单例使用真实密钥；
 * 每个测试前后调用 :func:`reset_crypto_manager` 丢弃单例缓存。
 
 Example:
@@ -22,10 +22,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from dwrg_manager.accounts import AccountManager
-from dwrg_manager.config import ConfigManager
-from dwrg_manager.security.crypto import reset_crypto_manager
-from dwrg_manager.servers import ServerManager
+from identityv_cli_manager.accounts import AccountManager
+from identityv_cli_manager.config import ConfigManager
+from identityv_cli_manager.security.crypto import reset_crypto_manager
+from identityv_cli_manager.servers import ServerManager
 
 __all__ = [
     "account_manager",
@@ -57,8 +57,8 @@ def isolated_environment(
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.setenv("XDG_CONFIG_HOME", str(home / ".config"))
-    monkeypatch.delenv("DWRG_ENCRYPTION_KEY", raising=False)
-    monkeypatch.setenv("DWRG_KEY_FILE", str(home / ".dwrg" / "keyfile"))
+    monkeypatch.delenv("IDV_ENCRYPTION_KEY", raising=False)
+    monkeypatch.setenv("IDV_KEY_FILE", str(home / ".identityv_cli_manager" / "keyfile"))
 
     reset_crypto_manager()
     try:
@@ -82,7 +82,7 @@ def config_path(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def config_manager(config_path: Path) -> ConfigManager:
-    """返回指向临时配置文件的 :class:`~dwrg_manager.config.ConfigManager`。
+    """返回指向临时配置文件的 :class:`~identityv_cli_manager.config.ConfigManager`。
 
     Args:
         config_path: 临时配置文件路径。
@@ -101,7 +101,7 @@ def account_manager(config_manager: ConfigManager) -> AccountManager:
         config_manager: 隔离的配置管理器。
 
     Returns:
-        :class:`~dwrg_manager.accounts.AccountManager` 实例。
+        :class:`~identityv_cli_manager.accounts.AccountManager` 实例。
     """
     return AccountManager(config_manager)
 
@@ -114,7 +114,7 @@ def server_manager(config_manager: ConfigManager) -> ServerManager:
         config_manager: 隔离的配置管理器。
 
     Returns:
-        :class:`~dwrg_manager.servers.ServerManager` 实例。
+        :class:`~identityv_cli_manager.servers.ServerManager` 实例。
     """
     return ServerManager(config_manager)
 

@@ -13,8 +13,11 @@ from typing import Any
 import psutil
 import pytest
 
-from dwrg_manager.launcher import manager as launcher_module
-from dwrg_manager.launcher.manager import LauncherManager, default_game_candidates
+from identityv_cli_manager.launcher import manager as launcher_module
+from identityv_cli_manager.launcher.manager import (
+    LauncherManager,
+    default_game_candidates,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -213,6 +216,6 @@ class TestEnvironment:
 
         env = launcher._build_environment()
 
-        assert env["DWRG_ACCOUNT"] == "acc-1"
-        assert env["DWRG_SERVER"] == "bserver"
-        assert env["DWRG_ACCOUNT_NAME"] == "hero"
+        assert env["IDV_ACCOUNT"] == "acc-1"
+        assert env["IDV_SERVER"] == "bserver"
+        assert env["IDV_ACCOUNT_NAME"] == "hero"

@@ -4,7 +4,7 @@
 # 校验项：
 #   1. 工作区干净（无未提交 / 未暂存改动）
 #   2. 当前 HEAD 恰好在一个 tag 上
-#   3. tag 版本号与 src/dwrg_manager/__init__.py 中的 __version__ 一致
+#   3. tag 版本号与 src/identityv_cli_manager/__init__.py 中的 __version__ 一致
 #   4. dist/ 中已有构建产物
 #   5. twine check dist/* 通过
 #
@@ -18,7 +18,7 @@ SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
 ROOT_DIR=$(CDPATH= cd "$SCRIPT_DIR/.." && pwd)
 cd "$ROOT_DIR"
 
-INIT_FILE="src/dwrg_manager/__init__.py"
+INIT_FILE="src/identityv_cli_manager/__init__.py"
 
 # 选择 Python：优先使用项目虚拟环境
 if [ -x ".venv/bin/python" ]; then

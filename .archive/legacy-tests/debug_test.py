@@ -15,7 +15,7 @@ print("=" * 50)
 
 # 测试导入
 try:
-    from dwrg_manager.utils.security import encrypt_data, decrypt_data
+    from identityv_cli_manager.utils.security import encrypt_data, decrypt_data
     print("✓ 安全模块导入成功")
 except ImportError as e:
     print(f"✗ 安全模块导入失败: {e}")

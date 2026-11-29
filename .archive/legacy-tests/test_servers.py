@@ -11,9 +11,9 @@ import asyncio
 # 添加项目路径
 sys.path.insert(0, os.path.dirname(__file__))
 
-from dwrg_manager.servers.manager import ServerManager
-from dwrg_manager.servers.models import ServerConfig, ServerManagerConfig
-from dwrg_manager.config.manager import ConfigManager
+from identityv_cli_manager.servers.manager import ServerManager
+from identityv_cli_manager.servers.models import ServerConfig, ServerManagerConfig
+from identityv_cli_manager.config.manager import ConfigManager
 
 async def test_server_management():
     """测试渠道服管理功能"""

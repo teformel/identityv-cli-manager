@@ -13,7 +13,7 @@ def test_config():
     print("测试配置模块...")
 
     # 直接导入配置模块
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'dwrg_manager', 'config'))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'identityv_cli_manager', 'config'))
     from models import AccountConfig, ServerConfig
 
     # 测试配置模型
@@ -39,7 +39,7 @@ def test_crypto():
     """测试加密模块"""
     print("测试加密模块...")
 
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'dwrg_manager', 'utils'))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'identityv_cli_manager', 'utils'))
     from crypto import decrypt_data, encrypt_data
 
     original_data = "test_password"
@@ -59,7 +59,7 @@ def test_system():
     """测试系统模块"""
     print("测试系统模块...")
 
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'dwrg_manager', 'utils'))
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'identityv_cli_manager', 'utils'))
     from system import SystemManager
 
     system_manager = SystemManager()

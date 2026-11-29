@@ -14,7 +14,7 @@ def test_all_modules():
     # 测试配置管理器
     print("\n1. 测试配置管理器...")
     try:
-        from dwrg_manager.config.manager import ConfigManager
+        from identityv_cli_manager.config.manager import ConfigManager
         config_manager = ConfigManager()
 
         # 设置配置
@@ -43,7 +43,7 @@ def test_all_modules():
     # 测试加密模块
     print("\n2. 测试加密模块...")
     try:
-        from dwrg_manager.utils.crypto import decrypt_data, encrypt_data
+        from identityv_cli_manager.utils.crypto import decrypt_data, encrypt_data
 
         original_data = "test_password"
         encrypted = encrypt_data(original_data)
@@ -58,7 +58,7 @@ def test_all_modules():
     # 测试系统模块
     print("\n3. 测试系统模块...")
     try:
-        from dwrg_manager.utils.system import SystemManager
+        from identityv_cli_manager.utils.system import SystemManager
 
         system_manager = SystemManager()
         info = system_manager.get_system_info()
@@ -75,7 +75,7 @@ def test_all_modules():
     # 测试账号管理器
     print("\n4. 测试账号管理器...")
     try:
-        from dwrg_manager.accounts.manager import AccountManager
+        from identityv_cli_manager.accounts.manager import AccountManager
 
         account_manager = AccountManager()
 
@@ -99,7 +99,7 @@ def test_all_modules():
     # 测试服务器管理器
     print("\n5. 测试服务器管理器...")
     try:
-        from dwrg_manager.servers.manager import ServerManager
+        from identityv_cli_manager.servers.manager import ServerManager
 
         server_manager = ServerManager()
 

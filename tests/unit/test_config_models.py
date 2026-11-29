@@ -1,7 +1,7 @@
 """
 配置数据模型单元测试
 
-覆盖 :mod:`dwrg_manager.config.models` 中的 ``ServerConfig`` / ``AccountConfig``
+覆盖 :mod:`identityv_cli_manager.config.models` 中的 ``ServerConfig`` / ``AccountConfig``
 / ``AppConfig`` / ``Config`` 以及 ``default_servers`` / ``default_config`` 工厂。
 """
 
@@ -10,7 +10,7 @@ from datetime import datetime
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
-from dwrg_manager.config.models import (
+from identityv_cli_manager.config.models import (
     DEFAULT_SERVER_NAMES,
     SERVER_NAME_PATTERN,
     SERVER_STATUSES,

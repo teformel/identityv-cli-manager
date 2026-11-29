@@ -4,11 +4,11 @@
 
 import pytest
 
-from dwrg_manager.config.manager import ConfigManager
-from dwrg_manager.main import app
-from dwrg_manager.utils.crypto import decrypt_data, encrypt_data
-from dwrg_manager.utils.system import SystemManager
-from dwrg_manager.utils.version import get_version
+from identityv_cli_manager.config.manager import ConfigManager
+from identityv_cli_manager.main import app
+from identityv_cli_manager.utils.crypto import decrypt_data, encrypt_data
+from identityv_cli_manager.utils.system import SystemManager
+from identityv_cli_manager.utils.version import get_version
 
 
 def test_version():
@@ -20,7 +20,7 @@ def test_version():
 def test_app_creation():
     """测试应用创建"""
     assert app is not None
-    assert app.name == "dwrg"
+    assert app.name == "identityv"
 
 
 def test_help_command():

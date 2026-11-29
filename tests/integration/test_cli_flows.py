@@ -13,7 +13,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from dwrg_manager.cli import app
+from identityv_cli_manager.cli import app
 
 
 def _read_config(path: Path) -> dict[str, Any]:

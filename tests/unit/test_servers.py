@@ -1,21 +1,21 @@
 """
 渠道服管理单元测试
 
-覆盖 :mod:`dwrg_manager.servers.models` 的 ``ServerStatus`` / ``ServerManagerConfig``
-以及 :class:`dwrg_manager.servers.manager.ServerManager` 的 CRUD 与异步探测。
+覆盖 :mod:`identityv_cli_manager.servers.models` 的 ``ServerStatus`` / ``ServerManagerConfig``
+以及 :class:`identityv_cli_manager.servers.manager.ServerManager` 的 CRUD 与异步探测。
 """
 
 import pytest
 from pydantic import ValidationError as PydanticValidationError
 
-from dwrg_manager.exceptions import ConfigError, ServerError
-from dwrg_manager.servers import (
+from identityv_cli_manager.exceptions import ConfigError, ServerError
+from identityv_cli_manager.servers import (
     ServerConfig,
     ServerManager,
     ServerManagerConfig,
     ServerStatus,
 )
-from dwrg_manager.servers import manager as servers_manager_module
+from identityv_cli_manager.servers import manager as servers_manager_module
 
 
 @pytest.mark.unit

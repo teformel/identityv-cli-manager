@@ -7,9 +7,9 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
-from dwrg_manager.config.manager import ConfigManager
-from dwrg_manager.utils.crypto import decrypt_data, encrypt_data
-from dwrg_manager.utils.system import SystemManager
+from identityv_cli_manager.config.manager import ConfigManager
+from identityv_cli_manager.utils.crypto import decrypt_data, encrypt_data
+from identityv_cli_manager.utils.system import SystemManager
 
 
 def test_config_manager():
