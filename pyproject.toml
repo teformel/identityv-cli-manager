@@ -57,10 +57,10 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dwrg-team/identityv-cli-manager"
-Repository = "https://github.com/dwrg-team/identityv-cli-manager"
+Homepage = "https://github.com/teformel/identityv-cli-manager"
+Repository = "https://github.com/teformel/identityv-cli-manager"
 Documentation = "https://identityv-cli-manager.readthedocs.io"
-"Bug Tracker" = "https://github.com/dwrg-team/identityv-cli-manager/issues"
+"Bug Tracker" = "https://github.com/teformel/identityv-cli-manager/issues"
 
 [project.scripts]
 identityv = "identityv_cli_manager.main:app"

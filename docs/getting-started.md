@@ -33,7 +33,7 @@ uvx --from identityv-cli-manager identityv --version
 ### 3. 源码 + venv
 
 ```bash
-git clone https://github.com/dwrg-team/identityv-cli-manager.git
+git clone https://github.com/teformel/identityv-cli-manager.git
 cd identityv-cli-manager
 
 # 创建并激活虚拟环境

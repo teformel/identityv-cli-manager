@@ -21,7 +21,7 @@ pipx install identityv-cli-manager
 uv tool install identityv-cli-manager
 
 # 或：源码 + venv
-git clone https://github.com/dwrg-team/identityv-cli-manager.git
+git clone https://github.com/teformel/identityv-cli-manager.git
 cd identityv-cli-manager
 python -m venv venv
 source venv/bin/activate        # Windows：venv\Scripts\activate

@@ -5,7 +5,7 @@
 ## 📋 贡献方式
 
 ### 1. 报告问题
-- 使用 [GitHub Issues](https://github.com/dwrg-team/identityv-cli-manager/issues) 报告 bug
+- 使用 [GitHub Issues](https://github.com/teformel/identityv-cli-manager/issues) 报告 bug
 - 提供详细的复现步骤和预期行为
 - 包含环境信息（操作系统、Python版本等）
 
@@ -24,7 +24,7 @@
 
 ### 1. 克隆项目
 ```bash
-git clone https://github.com/dwrg-team/identityv-cli-manager.git
+git clone https://github.com/teformel/identityv-cli-manager.git
 cd identityv-cli-manager
 ```
 
@@ -158,8 +158,8 @@ Closes #123
 
 如果需要帮助，请：
 1. 查看 [文档](https://identityv-cli-manager.readthedocs.io)
-2. 搜索 [Issues](https://github.com/dwrg-team/identityv-cli-manager/issues)
+2. 搜索 [Issues](https://github.com/teformel/identityv-cli-manager/issues)
 3. 创建新的 Issue
-4. 加入 [讨论](https://github.com/dwrg-team/identityv-cli-manager/discussions)
+4. 加入 [讨论](https://github.com/teformel/identityv-cli-manager/discussions)
 
 感谢你的贡献！🎉

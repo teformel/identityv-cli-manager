@@ -3,8 +3,8 @@
 
 site_name: 第五人格命令行管理器
 site_description: 第五人格多渠道服 / 多账号命令行管理工具（identityv）用户与开发文档
-repo_url: https://github.com/dwrg-team/identityv-cli-manager
-repo_name: dwrg-team/identityv-cli-manager
+repo_url: https://github.com/teformel/identityv-cli-manager
+repo_name: teformel/identityv-cli-manager
 docs_dir: docs
 use_directory_urls: true
 copyright: MIT License · Identity V Team

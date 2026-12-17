@@ -15,7 +15,7 @@
 ### 2. 初始化
 
 ```bash
-git clone https://github.com/dwrg-team/identityv-cli-manager.git
+git clone https://github.com/teformel/identityv-cli-manager.git
 cd identityv-cli-manager
 
 # 方式一：uv
