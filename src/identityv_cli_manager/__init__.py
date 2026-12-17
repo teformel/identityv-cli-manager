@@ -10,8 +10,8 @@ Example:
 """
 
 __version__ = "1.0.0"
-__author__ = "Identity V Team"
-__email__ = "team@dwrg.com"
+__author__ = "teformel"
+__email__ = "maorila@qq.com"
 
 
 def get_app() -> object:

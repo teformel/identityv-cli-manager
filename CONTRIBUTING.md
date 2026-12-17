@@ -141,7 +141,7 @@ Closes #123
 ### 2. 沟通渠道
 - GitHub Issues：用于 bug 报告和功能请求
 - GitHub Discussions：用于一般讨论
-- 邮件：team@dwrg.com
+- 邮件：maorila@qq.com
 
 ## 🎯 贡献者认可
 
